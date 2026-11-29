@@ -146,6 +146,19 @@ function wdCompatWindowsExeCandidates(options = {}) {
     pathApi.join(localAppData, 'Programs', 'WorkBuddy', 'WorkBuddy.exe'),
     pathApi.join(localAppData, 'Programs', 'WorkBuddyAI', 'WorkBuddyAI.exe'),
   );
+  // WorkBuddy 5.12.1 installs under Program Files as versions/<ver>/WorkBuddy-app.exe;
+  // the top-level WorkBuddy.exe is only a launcher that does not forward flags.
+  // Without these the key provider spawn exits 0 with no key, and every encrypted
+  // account field renders as the placeholder.
+  const programFiles = process.env.ProgramFiles || process.env.PROGRAMFILES || 'C:\\Program Files';
+  try {
+    const versioned = pathApi.join(programFiles, 'WorkBuddy', 'versions');
+    for (const ver of fs.readdirSync(versioned)) {
+      const exe = pathApi.join(versioned, ver, 'WorkBuddy-app.exe');
+      if (fs.existsSync(exe)) { candidates.push(exe); break; }
+    }
+  } catch (_) {}
+  candidates.push(pathApi.join(programFiles, 'WorkBuddy', 'WorkBuddy.exe'));
   return [...new Set(candidates.filter(Boolean))];
 }
 
