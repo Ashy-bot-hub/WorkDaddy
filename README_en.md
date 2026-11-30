@@ -16,7 +16,7 @@ CodeBuddy support targets its **Electron agent window**, not the VS Code editor 
 
 ## 💖 Sponsors
 
-> Want to be featured here? [Contact us](mailto:richdaddycashmany@163.com).
+> Want to be featured here? Contact [contact@workdaddy.dev]().
 
 <table>
 <tr>
@@ -298,6 +298,21 @@ This project is licensed under the **[GNU Affero General Public License v3.0](LI
 - WorkDaddy / CodeDaddy provide local UI and usability enhancements for WorkBuddy and CodeBuddy and **are not affiliated with either official product**.
 - WorkBuddy, CodeBuddy, their trademarks, and official assets belong to their respective owners. This project is not officially authorized or endorsed by either product.
 - Third-party themes, wallpapers, and background images are provided for demonstration; check their rights before commercial use.
+
+---
+
+## Contributors
+
+Thank you to the contributors who have given this project their time and care.
+
+<p align="center">
+  <a href="https://github.com/babygoton/WorkDaddy/graphs/contributors">
+    <img src="https://contrib.rocks/image?repo=babygoton/WorkDaddy" alt="WorkDaddy code contributors">
+  </a>
+  <br><sub>Avatars by <a href="https://contrib.rocks">contrib.rocks</a>. Select the image to view contributions on GitHub.</sub>
+</p>
+
+Contributions in this update: [@Ashy-bot-hub · #599](https://github.com/babygoton/WorkDaddy/pull/599), [@flipcyde101 · #565](https://github.com/babygoton/WorkDaddy/pull/565), [@xenomoprph · #576](https://github.com/babygoton/WorkDaddy/pull/576).
 
 ---
 

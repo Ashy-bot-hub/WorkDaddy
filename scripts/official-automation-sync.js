@@ -169,6 +169,18 @@ function createOfficialAutomationSync(options = {}) {
     const nextSnapshots = { ...snapshots };
     const { graph } = mappingGraph(mapping);
     const byNode = new Map(rows.map(row => [nodeKey(row.owner_user_id, row.id), row]));
+    const queriedOwners = new Set(owners);
+    // A missing row is a deletion only if a completed sync observed it and
+    // this query included its owner. Legacy or reserved edges alone are not proof.
+    for (const node of graph.keys()) {
+      if (retired[node]) continue;
+      const row = byNode.get(node);
+      const owner = node.slice(0, node.indexOf(':'));
+      const deleted = row ? row.deleted_at != null : snapshots[node] && queriedOwners.has(owner);
+      if (!deleted) continue;
+      for (const member of componentNodes(graph, node)) retired[member] = true;
+    }
+
     const visited = new Set();
     const groups = [];
     for (const [node] of byNode) {
@@ -228,7 +240,7 @@ function createOfficialAutomationSync(options = {}) {
           // schedule does need its new next occurrence, as in the official edit.
           if (SCHEDULE_COLUMNS.some(c => columnValue(row, c) !== columnValue(canonical, c))) columns.push('next_run_at');
           statements.push({
-            sql: `UPDATE automations SET ${columns.map(c => `${c} = ?`).join(', ')} WHERE id = ? AND owner_user_id = ?`,
+            sql: `UPDATE automations SET ${columns.map(c => `${c} = ?`).join(', ')} WHERE id = ? AND owner_user_id = ? AND deleted_at IS NULL`,
             params: [...columns.map(c => columnValue(canonical, c)), row.id, owner],
           });
           result.updated++;
@@ -253,7 +265,7 @@ function createOfficialAutomationSync(options = {}) {
     for (const row of rows) {
       if (!retired[nodeKey(row.owner_user_id, row.id)] || !isLive(row)) continue;
       statements.push({
-        sql: 'UPDATE automations SET deleted_at = ? WHERE id = ? AND owner_user_id = ?',
+        sql: 'UPDATE automations SET deleted_at = ? WHERE id = ? AND owner_user_id = ? AND deleted_at IS NULL',
         params: [Date.now(), row.id, row.owner_user_id],
       });
       result.removed++;

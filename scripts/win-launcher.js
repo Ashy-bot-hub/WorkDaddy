@@ -710,6 +710,10 @@ function findWorkBuddy() {
 // ---------- 1. 确保 daemon 运行 ----------
 const WATCHDOG_PID_FILE = path.join(DATA_DIR, 'watchdog.pid');
 const WATCHDOG_SCRIPT = path.join(SCRIPTS_DIR, 'watchdog.js');
+const WATCHDOG_HANDOFF_PENDING = 2; // Shared with watchdog.js.
+const LEGACY_WATCHDOG_LOCK_PORT = ({
+  'workbuddy-cn': 47932, 'workbuddy-ai': 47933, 'codebuddy-cn': 47934, 'codebuddy-intl': 47935,
+})[PROFILE.id];
 const DAEMON_SCRIPT = path.join(SCRIPTS_DIR, 'daemon.js');
 
 function listenerPids(port) {
@@ -1570,7 +1574,7 @@ function nativeDaemonStatusMatches(status) {
 // 避免第一次等待失败后重复清理并制造第二个启动竞态。等待期间通过 detached
 // NotifyIcon 报告进度，通知本身不能阻塞这条启动链。
 const NATIVE_DAEMON_PROGRESS_INTERVALS_MS = [15 * 1000, 30 * 1000, 45 * 1000];
-async function waitForNativeDaemon(attempts = 240, onProgress = null) {
+async function waitForNativeDaemon(attempts = 240, onProgress = null, stopWaiting = null) {
   const startedAt = Date.now();
   const deadline = startedAt + attempts * 250;
   let nextProgressIndex = 0;
@@ -1585,6 +1589,7 @@ async function waitForNativeDaemon(attempts = 240, onProgress = null) {
     }
     const status = await readStatus();
     if (nativeDaemonStatusMatches(status)) return status;
+    if (stopWaiting && stopWaiting()) return null;
   }
   return null;
 }
@@ -1602,6 +1607,17 @@ function stopNativeLifecycle() {
 async function ensureDaemonNative(nodeBin) {
   fs.mkdirSync(path.join(DATA_DIR, 'accounts'), { recursive: true });
   let status = await readStatus();
+  if (!status && readWatchdogPid() === null && await portOpen(LEGACY_WATCHDOG_LOCK_PORT)) {
+    // A legacy watchdog with a missing PID cannot see the new named pipe.
+    // Inspect the old TCP listener only for the transition; an unrelated
+    // listener is never a lock and never authorizes process termination.
+    const previousNode = findNode() || nodeBin;
+    const previous = uniqueNodeProcess(previousNode, WATCHDOG_SCRIPT);
+    if (previous && listenerPids(LEGACY_WATCHDOG_LOCK_PORT).includes(previous.ProcessId)) {
+      status = await readStatus();
+      if (!status) throw new Error('检测到旧 watchdog 仍在运行，但无法核实 daemon 状态，请先从原目录停止 WorkDaddy 后台服务后重试');
+    }
+  }
   if (status && nativeDaemonStatusMatches(status)) {
     log('daemon profile、版本、构建和实际权限均已验证，跳过启动 privilege=' + WINDOWS_PRIVILEGE);
     return true;
@@ -1628,27 +1644,41 @@ async function ensureDaemonNative(nodeBin) {
       attempt.signal = signal ? String(signal).slice(0, 32) : null;
     });
     child.unref();
+    return attempt;
   };
-  const waitWithProgress = () => waitForNativeDaemon(240, (elapsedMs) => {
+  const waitWithProgress = attempt => waitForNativeDaemon(240, (elapsedMs) => {
     const seconds = Math.max(1, Math.round(elapsedMs / 1000));
     showWindowsNotification(WBS_BRAND, `后台服务仍在启动（已等待约 ${seconds} 秒），请勿重复点击。`);
-  });
+  }, () => attempt.exitCode === WATCHDOG_HANDOFF_PENDING);
   showWindowsNotification(WBS_BRAND, '正在启动 WorkDaddy 后台服务，请稍候……');
-  startWatchdog();
-  status = await waitWithProgress();
+  const firstAttempt = startWatchdog();
+  status = await waitWithProgress(firstAttempt);
   if (status) return true;
 
-  // A previous watchdog may own the OS lock while its daemon is unhealthy.
-  // Stop only the PID whose executable path is the bundled node, then retry once.
-  log('首次等待 daemon 超时，原生 helper 清理精确 lifecycle 后重试');
-  await stopVerifiedLegacyManagedLifecycle(nodeBin);
-  stopNativeLifecycle();
+  if (firstAttempt.exitCode === WATCHDOG_HANDOFF_PENDING) {
+    // A live PID is a veto, not an identity. If the old service becomes
+    // reachable, require both the exact watchdog and the daemon identity.
+    status = await readStatus();
+    if (nativeDaemonStatusMatches(status)) return true;
+    const pid = readWatchdogPid();
+    const previousNode = status && pid !== null ? findNode() || nodeBin : null;
+    const previous = previousNode && uniqueNodeProcess(previousNode, WATCHDOG_SCRIPT);
+    if (previous && previous.ProcessId === pid) {
+      authorizeDaemonTermination(previousNode, status);
+      await stopDaemonByPort(previousNode);
+    } else log('旧 watchdog.pid 暂无法核实，保留记录并重试一次');
+  } else {
+    log('首次等待 daemon 超时，原生 helper 清理精确 lifecycle 后重试');
+    await stopVerifiedLegacyManagedLifecycle(nodeBin);
+    stopNativeLifecycle();
+  }
   await sleep(800);
   showWindowsNotification(WBS_BRAND, '正在重新启动 WorkDaddy 后台服务，请稍候……');
-  startWatchdog();
-  status = await waitWithProgress();
+  const retryAttempt = startWatchdog();
+  status = await waitWithProgress(retryAttempt);
   if (status) return true;
-  const error = new Error('等待 WorkDaddy 后台服务启动超时');
+  const handoffPending = retryAttempt.exitCode === WATCHDOG_HANDOFF_PENDING;
+  const error = new Error(handoffPending ? '无法核实旧 watchdog 所属安装，请先从原目录停止 WorkDaddy 后台服务后重试' : '等待 WorkDaddy 后台服务启动超时');
   error.sentryStage = 'windows-native-launcher-daemon-timeout';
   error.sentryExtra = { daemon: await nativeDaemonDiagnostics() };
   throw error;

@@ -16,7 +16,7 @@ CodeBuddy への対応は、VS Code のエディターのモードではなく�
 
 ## 💖 スポンサー
 
-> ここに広告を掲載しませんか？お気軽に[お問い合わせください](mailto:richdaddycashmany@163.com)。
+> ここに掲載をご希望の方は、[contact@workdaddy.dev]() までご連絡ください。
 
 <table>
 <tr>
@@ -298,6 +298,21 @@ Accounts のページの右上にある **Export** と **Import** を使いま�
 - WorkDaddy / CodeDaddy は、WorkBuddy と CodeBuddy のためのローカルの UI と使いやすさの拡張を提供するもので、**どちらの公式の製品とも提携していません**。
 - WorkBuddy、CodeBuddy、それらの商標、公式のアセットは、それぞれの所有者に帰属します。このプロジェクトは、どちらの製品からも公式に認可や支持を受けていません。
 - サードパーティのテーマ、壁紙、背景画像はデモンストレーションのために提供しています。商用利用の前に、その権利を確認してください。
+
+---
+
+## コントリビューター
+
+本プロジェクトに時間と力を注いでくださったコントリビューターの皆さまに感謝します。
+
+<p align="center">
+  <a href="https://github.com/babygoton/WorkDaddy/graphs/contributors">
+    <img src="https://contrib.rocks/image?repo=babygoton/WorkDaddy" alt="WorkDaddy のコード貢献者のアバター一覧">
+  </a>
+  <br><sub>アバター一覧は <a href="https://contrib.rocks">contrib.rocks</a> が生成しています。画像をクリックすると GitHub で貢献履歴を確認できます。</sub>
+</p>
+
+今回取り込んだ貢献：[@Ashy-bot-hub · #599](https://github.com/babygoton/WorkDaddy/pull/599)、[@flipcyde101 · #565](https://github.com/babygoton/WorkDaddy/pull/565)、[@xenomoprph · #576](https://github.com/babygoton/WorkDaddy/pull/576)。
 
 ---
 

@@ -16,7 +16,7 @@ CodeBuddy 支持范围为 **Electron 智能体窗口**，不包含 VS Code 编�
 
 ## 💖 赞助商
 
-> 想出现在这里？欢迎[联系我们](mailto:richdaddycashmany@163.com)。
+> 想出现在这里？欢迎联系 [contact@workdaddy.dev]()。
 
 <table>
 <tr>
@@ -61,8 +61,6 @@ CodeBuddy 支持范围为 **Electron 智能体窗口**，不包含 VS Code 编�
 | CodeBuddy 国际版（Electron）    | CodeDaddy    | `codebuddy-intl` |
 
 - 请注意：CodeBuddy 不展示「增强」页；「主题」页仅提供悬浮机器人设置。
-
-
 
 ## 演示
 
@@ -273,7 +271,7 @@ WorkBuddy / CodeBuddy Electron 窗口右下角的机器人按钮 → 弹出面�
 | Tab     | 能做什么                                                                            |
 | ------- | ------------------------------------------------------------------------------- |
 | **账号**  | 查看账号数、积分、模型频率限制与预计解封时间、当日签到状态、连续活跃天数、成长任务进度及 Buddy 旅行状态；切换、删除或登录新账号，并加密导入导出账号备份 |
-| **主题**  | WorkBuddy：接管主题并选择六种外观（含跟随系统），管理壁纸、头像和背景；CodeBuddy：黑白悬浮机器人设置                          |
+| **主题**  | WorkBuddy：接管主题并选择六种外观（含跟随系统），管理壁纸、头像和背景；CodeBuddy：黑白悬浮机器人设置                     |
 | **会话**  | 按账号和时间筛选会话，批量复制或删除，并设置会话 / 工作空间在切换账号时自动复制                                       |
 | **模型**  | 管理当前模型和备选模型，支持备份、复制、编辑、启用、连通测试及批量删除                                             |
 | **增强**  | 配置权限免打扰、异常中断自动续接、会话分支、暂存提示词和快捷短语                                                |
@@ -335,6 +333,21 @@ WorkBuddy / CodeBuddy Electron 窗口右下角的机器人按钮 → 弹出面�
 - 本项目面向本机运行的 WorkBuddy / CodeBuddy 桌面端做界面与体验增强，**与两者官方无隶属关系**。
 - WorkBuddy、CodeBuddy 及其商标、官方资源归其权利人所有；本项目未获得其官方授权或认可。
 - 第三方主题、壁纸、背景图等素材仅作演示，商用前请自行确认权利。
+
+---
+
+## 贡献者
+
+感谢为本项目投入时间心力的贡献者们。
+
+<p align="center">
+  <a href="https://github.com/babygoton/WorkDaddy/graphs/contributors">
+    <img src="https://contrib.rocks/image?repo=babygoton/WorkDaddy" alt="WorkDaddy 代码贡献者头像">
+  </a>
+  <br><sub>头像由 <a href="https://contrib.rocks">contrib.rocks</a> 生成，点击头像墙查看 GitHub 贡献记录。</sub>
+</p>
+
+本次合入的贡献：[@Ashy-bot-hub · #599](https://github.com/babygoton/WorkDaddy/pull/599)、[@flipcyde101 · #565](https://github.com/babygoton/WorkDaddy/pull/565)、[@xenomoprph · #576](https://github.com/babygoton/WorkDaddy/pull/576)。
 
 ---
 

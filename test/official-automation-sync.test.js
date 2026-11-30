@@ -135,6 +135,70 @@ test('deletion of a mapped task propagates and never resurrects on reverse switc
   for (const owner of ['a', 'b', 'h']) assert.deepEqual(await f.names(owner), []);
 });
 
+test('a physically removed task retires its synced copies without deleting an independent identical task', async t => {
+  const f = await fixture(t);
+  await f.insert('a-deleted', 'a');
+  let sync = f.buildSync();
+  await sync('a', 'b');
+  const originalCopies = new Map();
+  for (const owner of ['b', 'h']) originalCopies.set(owner, (await f.live(owner))[0].id);
+  // The second task has the same definition but already has its own lineage.
+  await f.insert('a-kept', 'a');
+  await sync('a', 'b');
+  const idsBefore = await f.db.all('SELECT id FROM automations ORDER BY id');
+  await f.db.run('DELETE FROM automations WHERE id = ? AND owner_user_id = ?', ['a-deleted', 'a']);
+
+  sync = f.buildSync();
+  for (const [from, to] of [['a', 'b'], ['b', 'h'], ['h', 'a']]) await sync(from, to);
+  assert.deepEqual((await f.live('a')).map(row => row.id), ['a-kept']);
+  for (const [owner, deletedId] of originalCopies) {
+    const live = await f.live(owner);
+    assert.equal(live.length, 1);
+    assert.notEqual(live[0].id, deletedId);
+    const [deleted] = await f.db.all('SELECT deleted_at FROM automations WHERE id = ?', [deletedId]);
+    assert.ok(deleted.deleted_at);
+  }
+  assert.deepEqual(await f.db.all('SELECT id FROM automations ORDER BY id'), idsBefore.filter(row => row.id !== 'a-deleted'));
+});
+
+test('an explicit deletion beats a newer edit to another account’s synced copy', async t => {
+  const f = await fixture(t);
+  await f.insert('a', 'a');
+  const sync = f.buildSync();
+  await sync('a', 'b');
+
+  await f.db.run('UPDATE automations SET deleted_at = ?, updated_at = ? WHERE id = ?', [10, 10, 'a']);
+  await f.db.run('UPDATE automations SET name = ?, updated_at = ? WHERE owner_user_id = ?', ['较晚编辑', 20, 'b']);
+  await sync('b', 'h');
+  await sync('h', 'a');
+  for (const owner of ['a', 'b', 'h']) assert.deepEqual(await f.names(owner), []);
+});
+
+test('an account omitted from a sync is not treated as a deletion', async t => {
+  const f = await fixture(t);
+  await f.insert('a', 'a');
+  await f.buildSync()('a', 'b');
+  const before = await f.db.all('SELECT id FROM automations ORDER BY id');
+  await f.buildSync({ getAccountUids: () => ['b', 'h'] })('b', 'h');
+  assert.deepEqual(await f.db.all('SELECT id FROM automations WHERE deleted_at IS NULL ORDER BY id'), before);
+});
+
+test('a deletion committed while an edit is syncing is not overwritten', async t => {
+  const f = await fixture(t);
+  await f.insert('a', 'a');
+  await f.buildSync()('a', 'b');
+  await f.db.run('UPDATE automations SET name = ?, updated_at = ? WHERE id = ?', ['较晚编辑', 20, 'a']);
+  const sync = f.buildSync({ db: { ...f.db, async transaction(statements) {
+    await f.db.run('UPDATE automations SET deleted_at = ? WHERE owner_user_id = ?', [10, 'b']);
+    return f.db.transaction(statements);
+  } } });
+  await sync('a', 'b');
+  assert.deepEqual(await f.names('b'), []);
+
+  await f.buildSync()('b', 'h');
+  for (const owner of ['a', 'b', 'h']) assert.deepEqual(await f.names(owner), []);
+});
+
 test('mapping persistence failure does not leave untracked new copies in SQLite', async t => {
   const f = await fixture(t);
   await f.insert('a', 'a');

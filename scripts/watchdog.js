@@ -2,7 +2,7 @@
 /**
  * WorkDaddy Windows watchdog.
  *
- * The loopback lock belongs to the OS and disappears automatically when this
+ * The named-pipe lock belongs to the OS and disappears automatically when this
  * process exits. watchdog.pid is only a hint for the native install helper;
  * it is never trusted on its own for process termination.
  */
@@ -20,11 +20,13 @@ const DATA_DIR = process.env.WBSWITCH_DATA_DIR || profileDataDir(PROFILE);
 const PID_FILE = path.join(DATA_DIR, 'watchdog.pid');
 const LOG_FILE = path.join(DATA_DIR, 'watchdog.log');
 const DAEMON_FILE = path.join(__dirname, 'daemon.js');
-const LOCK_PORT = ({'workbuddy-cn':47932,'workbuddy-ai':47933,'codebuddy-cn':47934,'codebuddy-intl':47935})[PROFILE.id];
+const LOCK_PIPE = String.raw`\\.\pipe\WorkDaddy-watchdog-${PROFILE.id}`;
+const WATCHDOG_HANDOFF_PENDING = 2; // Shared with win-launcher.js.
 
 let child = null;
 let stopping = false;
 let restartDelay = 3000;
+let ownsPidFile = false;
 
 function log(...args) {
   const line = `[${new Date().toISOString()}] ${args.join(' ')}\n`;
@@ -45,9 +47,29 @@ function writePidFile() {
 }
 
 function removePidFile() {
+  if (!ownsPidFile) return;
   try {
     if (Number(fs.readFileSync(PID_FILE, 'utf8').trim()) === process.pid) fs.unlinkSync(PID_FILE);
   } catch (_) {}
+}
+
+function previousWatchdogPid() {
+  let text;
+  try { text = fs.readFileSync(PID_FILE, 'utf8').trim(); }
+  catch (error) {
+    if (error.code === 'ENOENT') return null;
+    throw error;
+  }
+  const pid = Number(text);
+  if (!Number.isSafeInteger(pid) || pid <= 0 || String(pid) !== text) throw new Error('watchdog.pid 内容无效');
+  if (pid === process.pid) return null;
+  try { process.kill(pid, 0); }
+  catch (error) {
+    if (error.code === 'ESRCH') return null;
+    // Lack of access cannot prove the process exited.
+    if (error.code !== 'EPERM' && error.code !== 'EACCES') throw error;
+  }
+  return pid;
 }
 
 function startDaemon() {
@@ -84,18 +106,36 @@ function shutdown() {
   }, 800);
 }
 
-const lockServer = net.createServer();
+const lockServer = net.createServer(socket => socket.destroy());
 lockServer.unref();
 lockServer.once('error', (error) => {
   if (error && error.code === 'EADDRINUSE') {
-    log('当前 profile 的 watchdog 已在运行，本实例退出');
+    log('当前 profile 的 watchdog 命名管道已被占用，本实例退出');
     process.exit(0);
   }
-  throw error;
+  log('无法获取 watchdog 命名管道锁: ' + (error.code || error.message));
+  process.exitCode = 1;
 });
-lockServer.listen({ host: '127.0.0.1', port: LOCK_PORT, exclusive: true }, () => {
-  writePidFile();
-  log('watchdog 已获取回环单实例锁 port=' + LOCK_PORT + ' pid=' + process.pid);
+lockServer.listen({ path: LOCK_PIPE, exclusive: true }, () => {
+  try {
+    // A legacy watchdog still holds a TCP lock. Treat its PID only as a veto;
+    // the launcher is responsible for verifying and stopping that process.
+    const previousPid = previousWatchdogPid();
+    if (previousPid !== null) {
+      log(`watchdog.pid 指向仍存活或无法核实的进程 PID=${previousPid}，等待启动器核验交接`);
+      process.exitCode = WATCHDOG_HANDOFF_PENDING;
+      lockServer.close();
+      return;
+    }
+    writePidFile();
+    ownsPidFile = true;
+  } catch (error) {
+    log('无法写入或核验 watchdog.pid: ' + (error.code || error.message));
+    process.exitCode = 1;
+    lockServer.close();
+    return;
+  }
+  log('watchdog 已获取命名管道单实例锁 profile=' + PROFILE.id + ' pid=' + process.pid);
   startDaemon();
 });
 

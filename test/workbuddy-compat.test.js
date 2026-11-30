@@ -278,6 +278,30 @@ test('Windows encrypted-field lookup keeps WorkBuddy key providers available for
   assert.equal(candidates.includes('C:\\Users\\tester\\AppData\\Local\\Programs\\CodeBuddy CN\\CodeBuddy CN.exe'), false);
 });
 
+test('Windows key providers try installed numeric versions in order and keep the configured binary and legacy fallback', () => {
+  const root = 'C:\\Program Files\\WorkBuddy';
+  const versions = ['5.9.0', '5.12.1', '5.13.0', '5.12.10', 'unrelated', '5.15.0'];
+  const configured = 'D:\\Custom\\WorkBuddy.exe';
+  const options = {
+    localAppData: 'C:\\Local', programFiles: 'C:\\Program Files', profileId: 'workbuddy-cn',
+    fs: {
+      readdirSync(dir) {
+        assert.equal(dir, root + '\\versions');
+        return versions.map(name => ({ name, isDirectory: () => name !== '5.15.0' }));
+      },
+      lstatSync(file) {
+        return { isFile: () => !file.includes('5.13.0') };
+      },
+    },
+  };
+  const installed = [
+    ...['5.12.10', '5.12.1', '5.9.0'].map(version => root + '\\versions\\' + version + '\\WorkBuddy-app.exe'),
+    'C:\\Local\\Programs\\WorkBuddy\\WorkBuddy.exe', 'C:\\Local\\Programs\\WorkBuddyAI\\WorkBuddyAI.exe',
+  ];
+  assert.deepEqual(lib.wdCompatWindowsExeCandidates({ ...options, configured }), [configured, ...installed]);
+  assert.deepEqual(lib.wdCompatWindowsExeCandidates({ ...options, configured: root + '\\WorkBuddy.exe' }), installed);
+});
+
 test('account backup keeps both legacy plaintext and encrypted source bytes unchanged', () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'workdaddy-compat-'));
   try {
