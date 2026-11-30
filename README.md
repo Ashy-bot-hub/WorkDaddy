@@ -344,10 +344,7 @@ WorkBuddy / CodeBuddy Electron 窗口右下角的机器人按钮 → 弹出面�
   <a href="https://github.com/babygoton/WorkDaddy/graphs/contributors">
     <img src="https://contrib.rocks/image?repo=babygoton/WorkDaddy" alt="WorkDaddy 代码贡献者头像">
   </a>
-  <br><sub>头像由 <a href="https://contrib.rocks">contrib.rocks</a> 生成，点击头像墙查看 GitHub 贡献记录。</sub>
 </p>
-
-本次合入的贡献：[@Ashy-bot-hub · #599](https://github.com/babygoton/WorkDaddy/pull/599)、[@flipcyde101 · #565](https://github.com/babygoton/WorkDaddy/pull/565)、[@xenomoprph · #576](https://github.com/babygoton/WorkDaddy/pull/576)。
 
 ---
 

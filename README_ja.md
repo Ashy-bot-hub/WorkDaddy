@@ -309,10 +309,7 @@ Accounts のページの右上にある **Export** と **Import** を使いま�
   <a href="https://github.com/babygoton/WorkDaddy/graphs/contributors">
     <img src="https://contrib.rocks/image?repo=babygoton/WorkDaddy" alt="WorkDaddy のコード貢献者のアバター一覧">
   </a>
-  <br><sub>アバター一覧は <a href="https://contrib.rocks">contrib.rocks</a> が生成しています。画像をクリックすると GitHub で貢献履歴を確認できます。</sub>
 </p>
-
-今回取り込んだ貢献：[@Ashy-bot-hub · #599](https://github.com/babygoton/WorkDaddy/pull/599)、[@flipcyde101 · #565](https://github.com/babygoton/WorkDaddy/pull/565)、[@xenomoprph · #576](https://github.com/babygoton/WorkDaddy/pull/576)。
 
 ---
 

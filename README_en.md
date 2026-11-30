@@ -309,10 +309,7 @@ Thank you to the contributors who have given this project their time and care.
   <a href="https://github.com/babygoton/WorkDaddy/graphs/contributors">
     <img src="https://contrib.rocks/image?repo=babygoton/WorkDaddy" alt="WorkDaddy code contributors">
   </a>
-  <br><sub>Avatars by <a href="https://contrib.rocks">contrib.rocks</a>. Select the image to view contributions on GitHub.</sub>
 </p>
-
-Contributions in this update: [@Ashy-bot-hub · #599](https://github.com/babygoton/WorkDaddy/pull/599), [@flipcyde101 · #565](https://github.com/babygoton/WorkDaddy/pull/565), [@xenomoprph · #576](https://github.com/babygoton/WorkDaddy/pull/576).
 
 ---
 
