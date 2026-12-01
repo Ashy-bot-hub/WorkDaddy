@@ -16,7 +16,7 @@ CodeBuddy 支持范围为 **Electron 智能体窗口**，不包含 VS Code 编�
 
 ## 💖 赞助商
 
-> 想出现在这里？欢迎联系 [contact@workdaddy.dev]()。
+> 想在这里展示你的品牌？[查看赞助与合作方式](https://workdaddy.dev/sponsor/)，或发邮件至 [contact@workdaddy.dev](mailto:contact@workdaddy.dev)。
 
 <table>
 <tr>

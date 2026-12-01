@@ -2038,6 +2038,13 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
   var WBS_PLATFORM = __WBS_PLATFORM__; // 注入时替换为 JSON 字符串（如 "darwin"/"win32"）
   var WBS_LOGO = '__WBS_LOGO__';
   var WBS_AVATAR_LOGO = '__WBS_AVATAR_LOGO__';
+  // 暂停 WorkBuddy 和 WorkDaddy 的广告展示及后台刷新。
+  var WBS_SPONSOR_ADS_ENABLED = false;
+  var WBS_NAGORA_URL = 'https://nagora.ai/';
+  var WBS_SPONSOR_LOGO = '__WBS_SPONSOR_LOGO__';
+  var WBS_SPONSOR_BANNER = '__WBS_SPONSOR_BANNER__';
+  var WBS_SPONSOR_OFFER = '新用户注册送 30 元额度';
+  var WBS_SPONSOR_OFFER_SHORT = '注册送 30 元额度';
   var WBS_COMPAT = window.__wbsWorkBuddyCompat;
   if (!WBS_COMPAT) throw new Error('WorkBuddy 兼容层未加载');
   // WorkBuddy 基于 Electron，持续会话模块在 macOS/Windows 使用同一套 CDP 逻辑。
@@ -2353,6 +2360,20 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
   var WBS_ACCOUNT_NOTE_HOVER_KEY = 'workdaddy.account.noteHover.' + PROFILE_ID;
   var WBS_GROWTH_PLAN_HOVER_KEY = 'workdaddy.account.growthPlanHover.' + PROFILE_ID;
   var WBS_I18N_EN = {
+    '自定义模型': 'Custom model', '改用自定义': 'Use custom settings', '填入配置': 'Use preset',
+    '新用户注册送 30 元额度': 'Get ¥30 credit when you sign up', '注册送 30 元额度': 'Get ¥30 at sign-up',
+    '查看活动': 'View offer', '品牌推荐': 'Brand recommendations',
+    '导入模型': 'Import models',
+    '+ 添加模型': '+ Add model', '添加模型': 'Add model', '供应商': 'Provider',
+    '获取 API Key': 'Get an API key', '接口地址': 'API endpoint', '模型 ID': 'Model ID', '例如 deepseek-v4.1-flash': 'e.g. deepseek-v4.1-flash',
+    '测试连接': 'Test connection', '发送一条简短的测试请求，可能产生费用': 'Send a short test request. Provider charges may apply.',
+    '正在测试连接…': 'Testing connection…', '模型连接成功': 'Model connection succeeded', '模型已添加': 'Model added', '模型已更新': 'Model updated',
+    '覆盖同名模型？': 'Replace model?', '当前列表已有相同模型 ID。覆盖后将使用这里填写的配置。': 'This model ID already exists. Replacing it will use the settings entered here.',
+    '请填写有效的模型 ID': 'Enter a valid model ID', '请填写有效的 API Key': 'Enter a valid API key',
+    '接口地址需为不含凭据或查询参数的 OpenAI 兼容 HTTP(S) 地址': 'Enter an OpenAI-compatible HTTP(S) URL without credentials or query parameters',
+    '无法读取当前模型配置': 'Could not read the current model configuration', '无法写入模型配置': 'Could not write the model configuration',
+    '供应商未返回有效的 Chat Completions 响应': 'The provider did not return a valid Chat Completions response',
+    '连接失败或超时，请检查接口地址和网络': 'The connection failed or timed out. Check the API endpoint and network.',
     '未分组': 'Ungrouped',
     '分组': 'Group',
     '管理分组': 'Manage groups',
@@ -2644,6 +2665,10 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
     '后台自动化兼容': 'Background automation compatibility',
     '减少客户端在后台时的节流，可能增加 CPU 占用。保存后请完全退出客户端，再通过本工具重新启动。': 'Reduces throttling while the client is in the background and may increase CPU usage. After saving, fully quit the client and relaunch it through this tool.',
     '已保存，下次通过本工具启动客户端时生效': 'Saved. Takes effect the next time you launch the client through this tool',
+    '禁止客户端启动时自动安装更新': 'Disable automatic update installation at startup',
+    '开启后，客户端下次启动时会跳过静默安装和自动重启。后台仍可能检查、下载或提示更新，也可手动安装。': 'On the next launch, the client skips silent update installation and automatic restart. It may still check for, download, or prompt for updates in the background. Manual installation remains available.',
+    '已保存，下次启动客户端时生效': 'Saved. Takes effect on the next client launch',
+    '当前客户端暂无法读取启动更新设置': 'Startup update settings are unavailable in this client',
     '当前客户端不支持此兼容设置': 'This client does not support this compatibility setting',
     '客户端启动开关值必须是布尔值': 'Client startup switch values must be booleans',
     '保存客户端启动设置失败，请重试': 'Could not save client startup settings. Try again',
@@ -9763,7 +9788,10 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
       if (name === 'automations' && automationPane && !automationPane.dataset.built) buildAutomationPane();
       else if (name === 'automations' && automationPane && automationPane.__wbsRefreshDiscovery) automationPane.__wbsRefreshDiscovery();
       if (name === 'pc' && pcPane && !pcPane.dataset.built) buildPcPane();
-      if (name === 'about' && aboutPane && !aboutPane.dataset.built) buildAboutPane();
+      if (name === 'about' && aboutPane) {
+        if (!aboutPane.dataset.built) buildAboutPane();
+        if (panel.__wbsRefreshStartupAutoUpdateSettings) panel.__wbsRefreshStartupAutoUpdateSettings();
+      }
       if (name === 'settings' && settingsPane && !settingsPane.dataset.built) buildSettingsPane();
     }
     var tabBtns = root.querySelectorAll('.wbs-tab');
@@ -11552,35 +11580,227 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
     }
 
     // ===== 模型 pane（当前模型 + WorkDaddy 本地备份） =====
-    var modelsState = { tab: 'official', official: [], groups: [], imports: [], selected: {}, batch: false, officialError: '' };
+    var modelsState = { backupsOpen: false, official: [], groups: [], imports: [], selected: {}, batch: false, officialError: '', loadError: '', loadSerial: 0 };
+    var modelDialogs;
+    var bundledSponsor = { brand: 'Daddy AI', copy: WBS_SPONSOR_OFFER, shortCopy: WBS_SPONSOR_OFFER_SHORT, image: WBS_SPONSOR_LOGO, href: WBS_NAGORA_URL };
+    var bundledPreset = Object.assign({}, bundledSponsor, { id: 'daddy-ai', endpoint: WBS_NAGORA_URL + 'v1/chat/completions', modelId: 'claude-sonnet-5' });
+    var sponsorSlots = WBS_SPONSOR_ADS_ENABLED ? {
+      'about-banner': [Object.assign({}, bundledSponsor, { image: WBS_SPONSOR_BANNER })],
+      'about-list': [bundledSponsor],
+      'model-recommendations': [bundledPreset],
+    } : {};
+    var sponsorRevision = '';
+    var sponsorExpiryTimer;
+    var refreshOpenPickerAd;
+
+    function sponsorAds(placement) {
+      var now = Date.now();
+      return (sponsorSlots[placement] || []).filter(function (ad) { return !ad.expiresAt || ad.expiresAt > now; });
+    }
+    function sameSponsorAds(previous, current) {
+      return previous && previous.length === current.length && current.every(function (ad, index) {
+        return ad === previous[index];
+      });
+    }
+    function loadSponsorAds() {
+      api('/api/ads?revision=' + encodeURIComponent(sponsorRevision)).then(function (result) {
+        if (!alive || result.same) return;
+        sponsorRevision = result.revision;
+        if (!result.managed) return;
+        sponsorSlots = result.slots;
+        syncSponsorAds();
+      }).catch(function () {});
+    }
+    function syncSponsorAds() {
+      syncAboutAds();
+      syncModelPresetAds();
+      if (refreshOpenPickerAd) refreshOpenPickerAd();
+      if (sponsorExpiryTimer) {
+        clearTimeout(sponsorExpiryTimer);
+        removeTimer(buildTimeouts, sponsorExpiryTimer);
+        sponsorExpiryTimer = null;
+      }
+      var now = Date.now();
+      var nextExpiry = Math.min.apply(null, Object.keys(sponsorSlots).flatMap(function (placement) {
+        return sponsorAds(placement).map(function (ad) { return ad.expiresAt || Infinity; });
+      }));
+      if (Number.isFinite(nextExpiry)) {
+        sponsorExpiryTimer = setBuildTimeout(syncSponsorAds, Math.min(2147483647, Math.max(1, nextExpiry - now)));
+      }
+    }
+    function sponsorAdCopy(ad, action, iconPath) {
+      var actionHtml = !action ? '' : iconPath
+        ? '<span class="wbs-sponsor-ad-action wbs-sponsor-ad-action-icon" aria-hidden="true" title="' + escAttr(action) + '"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="' + escAttr(iconPath) + '"/></svg></span>'
+        : '<span class="wbs-sponsor-ad-action">' + esc(action) + '</span>';
+      return '<span class="wbs-sponsor-ad-icon"><img src="' + escAttr(ad.image) + '" alt=""></span>' +
+        '<span class="wbs-sponsor-ad-copy" data-wbs-i18n-skip><strong>' + esc(ad.brand) + '</strong>' +
+        '<span class="wbs-sponsor-offer">' + esc(ad.copy) + '</span>' +
+        '<span class="wbs-sponsor-offer-short">' + esc(ad.shortCopy || ad.copy) + '</span></span>' +
+        actionHtml;
+    }
+    function syncModelPresetAds() {
+      var list = modelDialogs && modelDialogs.querySelector('[data-model-presets]');
+      if (!list) return;
+      var ads = sponsorAds('model-recommendations');
+      if (sameSponsorAds(list.__wbsSponsors, ads)) return;
+      list.__wbsSponsors = ads;
+      list.hidden = !ads.length;
+      list.innerHTML = ads.map(function (ad) {
+        if (!ad.endpoint && !ad.href) return '<div class="wbs-sponsor-ad wbs-model-preset">' + sponsorAdCopy(ad) + '</div>';
+        return '<button class="wbs-sponsor-ad wbs-model-preset" type="button" data-model-use-preset="' + escAttr(ad.id) + '">' +
+          sponsorAdCopy(ad, ad.endpoint ? '填入配置' : '查看活动') + '</button>';
+      }).join('');
+      applyI18n(list);
+    }
+    function syncAboutAds() {
+      var section = aboutPane && aboutPane.querySelector('.wbs-about-sponsors');
+      if (!section) return;
+      var banner = sponsorAds('about-banner')[0];
+      var listing = sponsorAds('about-list');
+      if (section.__wbsBanner === banner && sameSponsorAds(section.__wbsListing, listing)) return;
+      section.__wbsBanner = banner;
+      section.__wbsListing = listing;
+      section.hidden = !banner && !listing.length;
+      function placement(ad, className, content) {
+        if (!ad.href) return '<div class="' + className + '">' + content + '</div>';
+        return '<a class="' + className + '" href="' + escAttr(ad.href) + '" target="_blank" rel="noopener noreferrer">' + content + '</a>';
+      }
+      section.innerHTML = (banner ? placement(banner, 'wbs-about-sponsor-banner',
+        '<img class="wbs-about-sponsor-art" src="' + escAttr(banner.image) + '" alt="' + escAttr(banner.brand + ' · ' + banner.copy) + '">' +
+        (banner.expiresAt ? '<span class="wbs-about-sponsor-caption" data-wbs-i18n-skip>' + esc(banner.copy) + '</span>' : '')) : '') +
+        (listing.length ? '<ul class="wbs-about-sponsor-list">' + listing.map(function (ad) {
+          return '<li>' + placement(ad, 'wbs-sponsor-ad wbs-sponsor-ad-flat',
+            sponsorAdCopy(ad, ad.href ? '查看活动' : '', 'M7 17 17 7M7 7h10v10')) + '</li>';
+        }).join('') + '</ul>' : '');
+      applyI18n(section);
+    }
+    function modelBatchControls() {
+      return '<button class="wbs-sess-bbtn" type="button" data-model-batch>批量管理</button>' +
+        '<div class="wbs-model-batchbar" data-model-batchbar hidden>' +
+        '<button class="wbs-sess-bbtn wbs-model-check-all" type="button" data-model-check-all>全选</button>' +
+        '<span class="wbs-model-batch-count" data-model-batch-count></span>' +
+        '<button class="wbs-sess-bbtn wbs-model-batch-action" type="button" data-model-batch-action>删除选中</button>' +
+        '<button class="wbs-sess-bbtn wbs-sess-done" type="button" data-model-done>取消</button>' +
+        '</div>';
+    }
+    function modelKeyToggleHtml(id) {
+      return '<button class="wbs-model-eye" id="' + id + '" type="button" title="显示或隐藏 API Key" aria-label="显示或隐藏 API Key" aria-pressed="false">' +
+        '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.5"/></svg></button>';
+    }
+    function setModelKeyVisible(input, button, visible) {
+      input.type = visible ? 'text' : 'password';
+      button.setAttribute('aria-pressed', String(visible));
+    }
     function buildModelsPane() {
       if (!modelsPane) return;
       modelsPane.dataset.built = '1';
       modelsPane.innerHTML =
         '<div class="wbs-pcard wbs-model-card">' +
-        '<div class="wbs-model-tabs" role="tablist">' +
-        '<button class="wbs-model-tab active" type="button" data-model-tab="official">当前模型<span class="wbs-model-tab-count" id="wbs-model-official-count">0</span></button>' +
-        '<button class="wbs-model-tab" type="button" data-model-tab="mine">备选模型<span class="wbs-model-tab-count" id="wbs-model-mine-count">0</span></button>' +
+        '<div class="wbs-model-heading">' +
+        '<h2>当前模型</h2>' +
+        '<button class="wbs-modal-btn wbs-modal-ok wbs-model-add-button" type="button" id="wbs-model-open-add" aria-haspopup="dialog">+ 添加模型</button>' +
         '</div>' +
         '<div class="wbs-model-toolbar">' +
+        modelBatchControls() +
+        '<span class="wbs-model-imports" id="wbs-model-imports" role="group" aria-label="导入模型"></span>' +
+        '<button class="wbs-sess-bbtn" type="button" id="wbs-model-open-backups" aria-haspopup="dialog">备选模型</button>' +
         '<span class="wbs-model-count" id="wbs-model-count"></span>' +
-        '<span class="wbs-model-imports" id="wbs-model-imports"></span>' +
-        '<span class="wbs-model-toolbar-spacer"></span>' +
-        '<button class="wbs-sess-bbtn" type="button" id="wbs-model-batch" style="display:none">批量管理</button>' +
-        '<div class="wbs-model-batchbar" id="wbs-model-batchbar" style="display:none">' +
-        '<button class="wbs-sess-bbtn wbs-model-check-all" type="button" id="wbs-model-check-all">全选</button>' +
-        '<span class="wbs-model-batch-count" id="wbs-model-batch-count">已选 0</span>' +
-        '<button class="wbs-sess-bbtn wbs-model-batch-action" type="button" id="wbs-model-batch-action"></button>' +
-        '<button class="wbs-sess-bbtn wbs-sess-done" type="button" id="wbs-model-done">取消</button>' +
         '</div>' +
-        '</div>' +
-        '<div class="wbs-model-tip" id="wbs-model-tip" style="display:none"><span class="wbs-model-tip-ico">' + MODEL_TIP_SVG + '</span><strong>小贴士</strong><span>解决 WorkBuddy 不支持多个同名模型的问题。</span></div>' +
         '<div class="wbs-model-list" id="wbs-model-list"><div class="wbs-empty">加载中…</div></div>' +
+        '</div>';
+      // 放在面板外层，避免面板的 backdrop-filter 将固定遮罩限制在面板内。
+      modelDialogs = document.createElement('div');
+      modelDialogs.className = 'wbs-model-dialogs';
+      modelDialogs.innerHTML =
+        '<div class="wbs-modal-mask" id="wbs-model-backups" style="display:none"><div class="wbs-modal wbs-model-backups-modal" role="dialog" aria-modal="true" aria-labelledby="wbs-model-backups-title">' +
+        '<div class="wbs-model-heading"><h2 id="wbs-model-backups-title">备选模型</h2><button class="wbs-modal-btn" type="button" data-model-close-backups>关闭</button></div>' +
+        '<div class="wbs-model-toolbar"><span class="wbs-model-count" id="wbs-model-backups-count"></span>' + modelBatchControls() + '</div>' +
+        '<div class="wbs-model-tip"><span class="wbs-model-tip-ico">' + MODEL_TIP_SVG + '</span><strong>小贴士</strong><span>解决 WorkBuddy 不支持多个同名模型的问题。</span></div>' +
+        '<div class="wbs-model-list" id="wbs-model-backups-list"></div></div></div>' +
+        '<div class="wbs-modal-mask" id="wbs-model-add" style="display:none"><form class="wbs-modal wbs-model-add-modal" role="dialog" aria-modal="true" aria-labelledby="wbs-model-add-title">' +
+        '<div class="wbs-modal-title" id="wbs-model-add-title">添加模型</div>' +
+        '<div class="wbs-model-edit-form">' +
+        '<div class="wbs-model-presets" data-model-presets hidden></div>' +
+        '<div class="wbs-model-form-heading"><span data-model-form-title>自定义模型</span><button class="wbs-model-use-custom" type="button" data-model-use-custom hidden>改用自定义</button></div>' +
+        '<label class="wbs-model-edit-field"><span>接口地址</span><input name="url" type="url" required maxlength="2048" autocomplete="off" placeholder="https://api.example.com/v1"></label>' +
+        '<div class="wbs-model-form-columns">' +
+        '<div class="wbs-model-edit-field"><div class="wbs-model-key-label"><label for="wbs-model-add-key">API Key</label><a class="wbs-model-preset-link" target="_blank" rel="noopener noreferrer" hidden>获取 API Key</a></div><span class="wbs-model-secret-wrap">' +
+        '<input id="wbs-model-add-key" name="apiKey" type="password" required maxlength="4096" autocomplete="new-password" spellcheck="false">' + modelKeyToggleHtml('wbs-model-add-eye') + '</span></div>' +
+        '<label class="wbs-model-edit-field"><span>模型</span><input name="id" type="text" required maxlength="256" autocomplete="off" placeholder="例如 deepseek-v4.1-flash"></label>' +
         '</div>' +
-        '<div class="wbs-modal-mask" id="wbs-model-confirm" style="display:none"><div class="wbs-modal"><div class="wbs-modal-title" id="wbs-model-confirm-title">确认操作</div><div class="wbs-modal-body" id="wbs-model-confirm-body"></div><div class="wbs-modal-actions"><button class="wbs-modal-btn" type="button" id="wbs-model-confirm-cancel">取消</button><button class="wbs-modal-btn wbs-modal-ok" type="button" id="wbs-model-confirm-ok">确定</button></div></div></div>' +
-        '<div class="wbs-modal-mask" id="wbs-model-edit" style="display:none"><div class="wbs-modal wbs-model-edit-modal"><div class="wbs-modal-title">编辑模型</div><div class="wbs-model-edit-form"><label class="wbs-model-edit-field"><span>自定义名称</span><input id="wbs-model-edit-name" type="text" autocomplete="off" placeholder="例如我的 DeepSeek"></label><label class="wbs-model-edit-field"><span>模型名</span><input id="wbs-model-edit-id" type="text" autocomplete="off" placeholder="例如 deepseek-v4-flash"></label><label class="wbs-model-edit-field"><span>URL</span><input id="wbs-model-edit-url" type="url" autocomplete="off"></label><label class="wbs-model-edit-field"><span>API Key</span><span class="wbs-model-secret-wrap"><input id="wbs-model-edit-key" type="password" autocomplete="off"><button class="wbs-model-eye" id="wbs-model-edit-eye" type="button" title="显示或隐藏 API Key" aria-label="显示或隐藏 API Key"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.5"/></svg></button></span></label></div><div class="wbs-modal-actions"><button class="wbs-modal-btn" type="button" id="wbs-model-edit-cancel">取消</button><button class="wbs-modal-btn wbs-modal-ok" type="button" id="wbs-model-edit-save">保存</button></div></div></div>';
+        '<div class="wbs-model-form-status" role="status"></div></div>' +
+        '<div class="wbs-modal-actions"><button class="wbs-modal-btn" type="button" data-model-add-test title="发送一条简短的测试请求，可能产生费用">测试连接</button>' +
+        '<button class="wbs-modal-btn" type="button" data-model-add-cancel>取消</button><button class="wbs-modal-btn wbs-modal-ok" type="submit" data-model-add-save>保存</button></div>' +
+        '</form></div>' +
+        '<div class="wbs-modal-mask" id="wbs-model-edit" style="display:none"><div class="wbs-modal wbs-model-edit-modal" role="dialog" aria-modal="true" aria-labelledby="wbs-model-edit-title"><div class="wbs-modal-title" id="wbs-model-edit-title">编辑模型</div><div class="wbs-model-edit-form"><label class="wbs-model-edit-field"><span>自定义名称</span><input id="wbs-model-edit-name" type="text" autocomplete="off" placeholder="例如我的 DeepSeek"></label><label class="wbs-model-edit-field"><span>模型名</span><input id="wbs-model-edit-id" type="text" autocomplete="off" placeholder="例如 deepseek-v4-flash"></label><label class="wbs-model-edit-field"><span>URL</span><input id="wbs-model-edit-url" type="url" autocomplete="off"></label><label class="wbs-model-edit-field"><span>API Key</span><span class="wbs-model-secret-wrap"><input id="wbs-model-edit-key" type="password" autocomplete="off">' + modelKeyToggleHtml('wbs-model-edit-eye') + '</span></label></div><div class="wbs-modal-actions"><button class="wbs-modal-btn" type="button" id="wbs-model-edit-cancel">取消</button><button class="wbs-modal-btn wbs-modal-ok" type="button" id="wbs-model-edit-save">保存</button></div></div></div>' +
+        '<div class="wbs-modal-mask" id="wbs-model-confirm" style="display:none"><div class="wbs-modal" role="dialog" aria-modal="true" aria-labelledby="wbs-model-confirm-title"><div class="wbs-modal-title" id="wbs-model-confirm-title">确认操作</div><div class="wbs-modal-body" id="wbs-model-confirm-body"></div><div class="wbs-modal-actions"><button class="wbs-modal-btn" type="button" id="wbs-model-confirm-cancel">取消</button><button class="wbs-modal-btn wbs-modal-ok" type="button" id="wbs-model-confirm-ok">确定</button></div></div></div>';
+      root.appendChild(modelDialogs);
+      syncModelPresetAds();
+      listen(window, 'resize', positionModelDialogs);
       wireModelsPane();
       loadModels();
+    }
+    function installModelPickerAds() {
+      if (!CAPS.models || CAPS.nativeComposer) return;
+      var triggerSelector = ':is(.wb-home-composer,.cr-input-box) .cr-model-selector__trigger';
+      var request = 0;
+      var footer;
+      function queueMount(trigger) {
+        var serial = ++request;
+        function mount(retries) {
+          if (serial !== request || !trigger.isConnected || trigger.getAttribute('aria-expanded') !== 'true') return;
+          var popup = document.getElementById(trigger.getAttribute('aria-controls'));
+          var menu = popup && popup.querySelector('.cr-model-selector__menu[role="menu"]');
+          if (!menu) {
+            if (retries > 0) setBuildTimeout(function () { mount(retries - 1); }, 25);
+            return;
+          }
+          var ads = sponsorAds('model-recommendations');
+          if (footer && footer.parentElement === menu && sameSponsorAds(footer.__wbsSponsors, ads)) return;
+          if (footer) footer.remove();
+          if (!ads.length) return;
+          footer = document.createElement('div');
+          footer.__wbsSponsors = ads;
+          footer.className = 'wbs-model-picker-ads';
+          footer.setAttribute('role', 'presentation');
+          ads.forEach(function (ad) {
+            var button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'wbs-sponsor-ad wbs-sponsor-ad-flat wbs-model-picker-ad';
+            button.setAttribute('role', 'menuitem');
+            button.setAttribute('aria-label', '添加模型 · ' + ad.brand);
+            button.innerHTML = sponsorAdCopy(ad, '添加模型', 'M12 5v14M5 12h14');
+            button.addEventListener('click', function (event) {
+              event.preventDefault();
+              event.stopPropagation();
+              if (!sponsorAds('model-recommendations').includes(ad)) return;
+              if (trigger.getAttribute('aria-expanded') === 'true') trigger.click();
+              setOpen(true);
+              if (!state.open) return;
+              switchTab('models');
+              openModelAdd(ad);
+            });
+            footer.appendChild(button);
+          });
+          menu.appendChild(footer);
+          applyI18n(footer);
+        }
+        setBuildTimeout(function () { mount(6); }, 0);
+      }
+      function onTrigger(event) {
+        var trigger = event.target.closest && event.target.closest(triggerSelector);
+        if (trigger) queueMount(trigger);
+      }
+      listen(document, 'click', onTrigger, true);
+      listen(document, 'keydown', function (event) {
+        if (event.key === 'ArrowDown' || event.key === 'ArrowUp') onTrigger(event);
+      }, true);
+      refreshOpenPickerAd = function () {
+        var openTrigger = document.querySelector(triggerSelector + '[aria-expanded="true"]');
+        if (openTrigger) queueMount(openTrigger);
+      };
+      refreshOpenPickerAd();
+      registerDisposer(function () { if (footer) footer.remove(); });
     }
     // 前端脱敏：与后端 maskApiKey 一致。cell 列表展示短脱敏串，title 同样脱敏；编辑弹窗用明文原值
     function maskModelKey(apiKey) {
@@ -11603,7 +11823,8 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
       options = options || {};
       var selectionKey = options.selectionKey || '';
       var checked = selectionKey && modelsState.selected[selectionKey] ? ' checked' : '';
-      var checkbox = modelsState.batch && selectionKey ? '<input class="wbs-model-check" type="checkbox" data-model-select="' + escAttr(selectionKey) + '"' + checked + '>' : '';
+      var batch = modelsState.batch && (options.official ? !modelsState.backupsOpen : modelsState.backupsOpen);
+      var checkbox = batch && selectionKey ? '<input class="wbs-model-check" type="checkbox" data-model-select="' + escAttr(selectionKey) + '"' + checked + '>' : '';
       // 按钮组占流固定在标题行右侧，仅 hover/focus cell 时由透明变不透明，布局与高度恒定
       var actions = options.official
         ? '<div class="wbs-model-actions">' +
@@ -11629,106 +11850,254 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
         '</div></div>';
     }
     function loadModels() {
-      if (!modelsPane) return;
-      var list = modelsPane.querySelector('#wbs-model-list');
-      if (list) list.innerHTML = '<div class="wbs-empty">加载中…</div>';
+      var serial = ++modelsState.loadSerial;
       api('/api/models').then(function (data) {
+        if (serial !== modelsState.loadSerial) return;
         modelsState.official = data.official || [];
         modelsState.groups = data.backups || [];
         modelsState.imports = data.imports || [];
         modelsState.officialError = data.officialError || '';
+        modelsState.loadError = '';
         renderModels();
       }).catch(function (e) {
+        if (serial !== modelsState.loadSerial) return;
         modelsState.official = [];
         modelsState.groups = [];
-        modelsState.officialError = e.message || String(e);
-        if (list) list.innerHTML = '<div class="wbs-empty">模型加载失败：' + esc(e.message || e) + '</div>';
-        updateModelCounts();
+        modelsState.imports = [];
+        modelsState.officialError = '';
+        modelsState.loadError = e.message || String(e);
+        renderModels();
       });
     }
-    function updateModelCounts() {
-      if (!modelsPane) return;
-      var officialCount = modelsPane.querySelector('#wbs-model-official-count');
-      var mineCount = modelsPane.querySelector('#wbs-model-mine-count');
-      var count = modelsPane.querySelector('#wbs-model-count');
-      var backupCount = modelsState.groups.reduce(function (n, group) { return n + (group.items || []).length; }, 0);
-      if (officialCount) officialCount.textContent = modelsState.official.length;
-      if (mineCount) mineCount.textContent = backupCount;
-      if (count) count.textContent = modelsState.tab === 'official' ? '共 ' + modelsState.official.length + ' 个模型' : '共 ' + backupCount + ' 个备选';
+    function modelSelectionKeys() {
+      if (!modelsState.backupsOpen) return modelsState.official.map(function (m) { return 'official:' + m.index; });
+      return modelsState.groups.reduce(function (out, group) {
+        return out.concat((group.items || []).map(function (m) { return 'backup:' + m.backupId; }));
+      }, []);
     }
     function renderModels() {
-      if (!modelsPane) return;
-      var list = modelsPane.querySelector('#wbs-model-list');
-      if (!list) return;
-      modelsPane.querySelectorAll('.wbs-model-tab').forEach(function (tab) {
-        tab.classList.toggle('active', tab.getAttribute('data-model-tab') === modelsState.tab);
+      var backups = modelDialogs.querySelector('#wbs-model-backups');
+      var backupCount = modelsState.groups.reduce(function (n, group) { return n + (group.items || []).length; }, 0);
+      var officialBatch = modelsState.batch && !modelsState.backupsOpen;
+      var backupBatch = modelsState.batch && modelsState.backupsOpen;
+      modelsPane.querySelector('#wbs-model-count').textContent = '共 ' + modelsState.official.length + ' 个模型';
+      backups.querySelector('#wbs-model-backups-count').textContent = '共 ' + backupCount + ' 个备选';
+      [[modelsPane, officialBatch, modelsState.official.length], [backups, backupBatch, backupCount]].forEach(function (entry) {
+        var area = entry[0], batch = entry[1], count = entry[2];
+        area.querySelector('[data-model-batch]').hidden = batch || !count;
+        area.querySelector('[data-model-batchbar]').hidden = !batch;
       });
-      var batchBtn = modelsPane.querySelector('#wbs-model-batch');
-      if (batchBtn) batchBtn.style.display = !modelsState.batch ? '' : 'none';
-      var modelCount = modelsPane.querySelector('#wbs-model-count');
-      if (modelCount) modelCount.style.display = modelsState.batch ? 'none' : '';
-      var spacer = modelsPane.querySelector('.wbs-model-toolbar-spacer');
-      if (spacer) spacer.style.display = modelsState.batch ? 'none' : '';
-      var batchbar = modelsPane.querySelector('#wbs-model-batchbar');
-      if (batchbar) batchbar.style.display = modelsState.batch ? 'flex' : 'none';
-      var tip = modelsPane.querySelector('#wbs-model-tip');
-      if (tip) tip.style.display = modelsState.tab === 'mine' && !modelsState.batch ? '' : 'none';
+      backups.querySelector('.wbs-model-tip').hidden = backupBatch;
       var imports = modelsPane.querySelector('#wbs-model-imports');
-      if (imports) {
-        imports.style.display = modelsState.tab === 'official' && !modelsState.batch ? '' : 'none';
-        imports.innerHTML = '<span class="wbs-model-client-import"><button class="wbs-sess-bbtn" id="wbs-model-client-import" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="wbs-model-client-menu">导入</button><span class="wbs-model-source-menu" id="wbs-model-client-menu" role="menu" style="display:none">' + modelsState.imports.filter(function (source) { return source.profileId !== PROFILE_ID; }).map(function (source) {
-          var disabled = source.shared ? ' disabled' : (source.available ? '' : ' disabled');
-          var title = source.shared
-            ? '两个客户端共用同一份模型配置，无需导入，切换客户端即可看到模型'
-            : (source.available ? '只导入当前不存在的模型，同名模型保留当前配置' : '未找到模型配置文件');
-          return '<button class="wbs-model-import" type="button" role="menuitem" data-model-import="' + escAttr(source.profileId) + '" title="' + escAttr(title) + '"' + disabled + '>' + esc(source.name) + '</button>';
-        }).join('') + '</span></span><span class="wbs-model-third-party"><button class="wbs-sess-bbtn" id="wbs-model-third-party" type="button" aria-haspopup="menu" aria-expanded="false">从第三方导入</button><span class="wbs-model-source-menu" id="wbs-model-source-menu" role="menu" style="display:none"><button type="button" role="menuitem" id="wbs-model-source-cc-switch">CC Switch</button></span></span>';
-      }
-      updateModelCounts();
-      if (modelsState.tab === 'official') {
-        if (modelsState.officialError) { list.innerHTML = '<div class="wbs-empty">当前模型加载失败：' + esc(modelsState.officialError) + '</div>'; return; }
-        if (!modelsState.official.length) { list.innerHTML = '<div class="wbs-empty">当前还未添加模型</div>'; return; }
-        list.innerHTML = modelsState.official.map(function (model) { return modelRowHtml(model, { official: true, selectionKey: 'official:' + model.index }); }).join('');
-        updateModelBatchState();
-        return;
-      }
-      if (!modelsState.groups.length) { list.innerHTML = '<div class="wbs-empty">还没有模型备份</div>'; return; }
-      list.innerHTML = modelsState.groups.map(function (group) {
+      imports.hidden = officialBatch;
+      imports.innerHTML = '<span class="wbs-model-client-import"><button class="wbs-sess-bbtn" id="wbs-model-client-import" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="wbs-model-client-menu">导入</button><span class="wbs-model-source-menu" id="wbs-model-client-menu" role="menu" style="display:none">' + modelsState.imports.filter(function (source) { return source.profileId !== PROFILE_ID; }).map(function (source) {
+        var disabled = source.shared ? ' disabled' : (source.available ? '' : ' disabled');
+        var title = source.shared
+          ? '两个客户端共用同一份模型配置，无需导入，切换客户端即可看到模型'
+          : (source.available ? '只导入当前不存在的模型，同名模型保留当前配置' : '未找到模型配置文件');
+        return '<button class="wbs-model-import" type="button" role="menuitem" data-model-import="' + escAttr(source.profileId) + '" title="' + escAttr(title) + '"' + disabled + '>' + esc(source.name) + '</button>';
+      }).join('') + '</span></span><span class="wbs-model-third-party"><button class="wbs-sess-bbtn" id="wbs-model-third-party" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="wbs-model-source-menu">从第三方导入</button><span class="wbs-model-source-menu" id="wbs-model-source-menu" role="menu" style="display:none"><button type="button" role="menuitem" id="wbs-model-source-cc-switch">CC Switch</button></span></span>';
+      var loadError = modelsState.loadError ? '<div class="wbs-empty">模型加载失败：' + esc(modelsState.loadError) + '</div>' : '';
+      var officialError = modelsState.officialError ? '<div class="wbs-empty">当前模型加载失败：' + esc(modelsState.officialError) + '</div>' : '';
+      var officialList = modelsPane.querySelector('#wbs-model-list');
+      var backupList = backups.querySelector('#wbs-model-backups-list');
+      var officialScroll = officialList.scrollTop;
+      var backupScroll = backupList.scrollTop;
+      officialList.innerHTML = loadError || officialError || modelsState.official.map(function (model) {
+        return modelRowHtml(model, { official: true, selectionKey: 'official:' + model.index });
+      }).join('') || '<div class="wbs-empty">当前还未添加模型</div>';
+      backupList.innerHTML = loadError || modelsState.groups.map(function (group) {
         var items = group.items || [];
         return '<div class="wbs-model-group"><div class="wbs-model-group-head"><span class="wbs-model-group-title">' + esc(group.id || '(未命名模型)') + '</span><span class="wbs-model-group-count">' + items.length + '</span></div>' + items.map(function (model) {
           return modelRowHtml(model, { selectionKey: 'backup:' + model.backupId });
         }).join('') + '</div>';
-      }).join('');
+      }).join('') || '<div class="wbs-empty">还没有模型备份</div>';
+      officialList.scrollTop = officialScroll;
+      backupList.scrollTop = backupScroll;
       updateModelBatchState();
     }
     function updateModelBatchState() {
-      if (!modelsPane) return;
-      var ids = Object.keys(modelsState.selected).filter(function (id) { return modelsState.selected[id]; });
-      var count = modelsPane.querySelector('#wbs-model-batch-count');
-      var action = modelsPane.querySelector('#wbs-model-batch-action');
-      if (count) count.textContent = '已选 ' + ids.length;
-      if (action) {
-        action.disabled = !ids.length;
-        action.textContent = '删除选中';
+      var area = modelsState.backupsOpen ? modelDialogs.querySelector('#wbs-model-backups') : modelsPane;
+      var all = modelSelectionKeys();
+      var selected = all.filter(function (id) { return modelsState.selected[id]; }).length;
+      area.querySelector('[data-model-batch-count]').textContent = '已选 ' + selected;
+      area.querySelector('[data-model-batch-action]').disabled = !selected;
+      area.querySelector('[data-model-check-all]').textContent = all.length && selected === all.length ? '取消全选' : '全选';
+    }
+    function showModelDialog(mask, initialFocus, onClose) {
+      var previousFocus = document.activeElement;
+      positionModelDialogs();
+      mask.style.display = '';
+      mask.addEventListener('keydown', handleKey);
+      mask.onclick = function (event) { if (event.target === mask) close(); };
+      initialFocus.focus();
+      function close() {
+        if (onClose && onClose() === false) return;
+        mask.style.display = 'none';
+        mask.removeEventListener('keydown', handleKey);
+        mask.onclick = null;
+        if (previousFocus && previousFocus.isConnected) previousFocus.focus();
       }
-      var all = modelsState.tab === 'official' ? modelsState.official.map(function (m) { return 'official:' + m.index; }) : modelsState.groups.reduce(function (out, group) { return out.concat((group.items || []).map(function (m) { return 'backup:' + m.backupId; })); }, []);
-      var allSelected = all.length > 0 && all.every(function (id) { return modelsState.selected[id]; });
-      var checkAll = modelsPane.querySelector('#wbs-model-check-all');
-      if (checkAll) checkAll.textContent = allSelected ? '取消全选' : '全选';
+      function handleKey(event) {
+        event.stopPropagation();
+        if (event.key === 'Escape') { event.preventDefault(); close(); return; }
+        if (event.key !== 'Tab') return;
+        var controls = Array.from(mask.querySelectorAll('button, input, select, summary, a[href]')).filter(function (el) {
+          return !el.disabled && el.getClientRects().length && (el.type !== 'radio' || el.checked);
+        });
+        var end = event.shiftKey ? controls[0] : controls[controls.length - 1];
+        if (document.activeElement === end || controls.indexOf(document.activeElement) < 0) {
+          event.preventDefault();
+          var next = event.shiftKey ? controls[controls.length - 1] : controls[0];
+          if (next) next.focus();
+        }
+      }
+      return close;
+    }
+    function positionModelDialogs() {
+      var rect = panel.getBoundingClientRect();
+      var insets = [rect.top, window.innerWidth - rect.right, window.innerHeight - rect.bottom, rect.left];
+      modelDialogs.style.setProperty('--wbs-model-dialog-insets', insets.map(function (inset) {
+        return Math.max(12, inset + 12) + 'px';
+      }).join(' '));
+    }
+    function openModelBackups() {
+      var mask = modelDialogs.querySelector('#wbs-model-backups');
+      var done = mask.querySelector('[data-model-close-backups]');
+      modelsState.backupsOpen = true;
+      modelsState.batch = false;
+      modelsState.selected = {};
+      renderModels();
+      done.onclick = showModelDialog(mask, done, function () {
+        modelsState.backupsOpen = false;
+        modelsState.batch = false;
+        modelsState.selected = {};
+        renderModels();
+      });
     }
     function showModelConfirm(title, bodyText, onConfirm) {
-      var mask = modelsPane.querySelector('#wbs-model-confirm');
-      var titleEl = modelsPane.querySelector('#wbs-model-confirm-title');
-      var body = modelsPane.querySelector('#wbs-model-confirm-body');
-      var ok = modelsPane.querySelector('#wbs-model-confirm-ok');
-      var cancel = modelsPane.querySelector('#wbs-model-confirm-cancel');
-      titleEl.textContent = title;
-      body.textContent = bodyText;
-      mask.style.display = '';
-      var close = function () { mask.style.display = 'none'; ok.onclick = null; cancel.onclick = null; };
+      var mask = modelDialogs.querySelector('#wbs-model-confirm');
+      var ok = mask.querySelector('#wbs-model-confirm-ok');
+      var cancel = mask.querySelector('#wbs-model-confirm-cancel');
+      mask.querySelector('#wbs-model-confirm-title').textContent = title;
+      mask.querySelector('#wbs-model-confirm-body').textContent = bodyText;
+      var close = showModelDialog(mask, cancel, function () { ok.onclick = cancel.onclick = null; });
       cancel.onclick = close;
-      mask.onclick = function (event) { if (event.target === mask) close(); };
       ok.onclick = function () { close(); onConfirm(); };
+    }
+    function openModelAdd(ad) {
+      var mask = modelDialogs.querySelector('#wbs-model-add');
+      var form = mask.querySelector('form');
+      var fields = form.elements;
+      var presets = form.querySelector('[data-model-presets]');
+      var useCustom = form.querySelector('[data-model-use-custom]');
+      var formTitle = form.querySelector('[data-model-form-title]');
+      var url = fields.namedItem('url');
+      var key = fields.namedItem('apiKey');
+      var eye = form.querySelector('#wbs-model-add-eye');
+      var model = fields.namedItem('id');
+      var test = form.querySelector('[data-model-add-test]');
+      var save = form.querySelector('[data-model-add-save]');
+      var cancel = form.querySelector('[data-model-add-cancel]');
+      var status = form.querySelector('.wbs-model-form-status');
+      var link = form.querySelector('.wbs-model-preset-link');
+      var busy = false;
+      var usingPreset = null;
+      var initialPreset = ad && ad.endpoint ? ad : null;
+      var customDraft = { url: '', id: '', apiKey: '' };
+      form.reset();
+      function showDraft(draft, preset) {
+        usingPreset = preset;
+        url.value = draft.url;
+        url.readOnly = !!preset;
+        model.value = draft.id;
+        key.value = draft.apiKey || '';
+        setModelKeyVisible(key, eye, false);
+        if (preset && preset.href) link.href = preset.href;
+        else link.removeAttribute('href');
+        link.hidden = !preset || !preset.href;
+        useCustom.hidden = !preset;
+        formTitle.toggleAttribute('data-wbs-i18n-skip', !!preset);
+        formTitle.textContent = preset ? preset.brand : '自定义模型';
+        status.textContent = '';
+      }
+      function prefill(preset) {
+        showDraft({ url: preset.endpoint, id: preset.modelId }, preset);
+      }
+      if (initialPreset) prefill(initialPreset);
+      else showDraft(customDraft, null);
+      presets.onclick = function (event) {
+        var choice = event.target.closest('[data-model-use-preset]');
+        if (!choice || busy) return;
+        var preset = sponsorAds('model-recommendations').find(function (ad) { return ad.id === choice.dataset.modelUsePreset; });
+        if (!preset) return;
+        if (!preset.endpoint) {
+          if (preset.href) window.open(preset.href, '_blank', 'noopener,noreferrer');
+          return;
+        }
+        if (usingPreset !== preset) {
+          if (!usingPreset) customDraft = readDraft();
+          prefill(preset);
+        }
+        key.focus();
+      };
+      useCustom.onclick = function () { showDraft(customDraft, null); url.focus(); };
+      eye.onclick = function () { setModelKeyVisible(key, eye, key.type === 'password'); };
+      form.oninput = function () { status.textContent = ''; };
+      function readDraft() {
+        return {
+          url: url.value.trim(), id: model.value.trim(), apiKey: key.value.trim(),
+        };
+      }
+      function setBusy(value) {
+        busy = value;
+        Array.from(fields).forEach(function (field) { field.disabled = value; });
+      }
+      function sendDraft(path, draft) {
+        return api(path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(draft) });
+      }
+      var close = showModelDialog(mask, initialPreset ? key : url, function () {
+        if (busy) return false;
+        form.reset();
+        setModelKeyVisible(key, eye, false);
+        presets.onclick = useCustom.onclick = form.oninput = form.onsubmit = test.onclick = cancel.onclick = eye.onclick = null;
+      });
+      cancel.onclick = close;
+      test.onclick = function () {
+        if (busy || !form.reportValidity()) return;
+        var draft = readDraft();
+        setBusy(true);
+        status.textContent = '正在测试连接…';
+        sendDraft('/api/models/test-draft', draft)
+          .then(function () { status.textContent = '模型连接成功'; })
+          .catch(function (error) { status.textContent = error.message; })
+          .finally(function () { setBusy(false); test.focus(); });
+      };
+      function saveDraft(draft) {
+        setBusy(true);
+        status.textContent = '';
+        sendDraft('/api/models/add', draft).then(function (result) {
+          setBusy(false);
+          if (result.confirmationRequired) {
+            showModelConfirm('覆盖同名模型？', '当前列表已有相同模型 ID。覆盖后将使用这里填写的配置。', function () {
+              draft.replace = true;
+              saveDraft(draft);
+            });
+            return;
+          }
+          close();
+          toast(result.replaced ? '模型已更新' : '模型已添加', false, root);
+          loadModels();
+        }).catch(function (error) {
+          setBusy(false);
+          status.textContent = error.message;
+          save.focus();
+        });
+      }
+      form.onsubmit = function (event) {
+        event.preventDefault();
+        if (!busy) saveDraft(readDraft());
+      };
     }
     function closeModelClientMenu() {
       var menu = modelsPane.querySelector('#wbs-model-client-menu');
@@ -11882,7 +12251,11 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
           modelsPane.querySelector('#wbs-model-third-party').focus();
         }
       });
-      modelsPane.addEventListener('click', function (event) {
+      function handleClick(event) {
+        var target = event.target;
+        if (!target.closest) return;
+        if (target.closest('#wbs-model-open-add')) { openModelAdd(); return; }
+        if (target.closest('#wbs-model-open-backups')) { openModelBackups(); return; }
         var clientImport = event.target.closest ? event.target.closest('#wbs-model-client-import') : null;
         if (clientImport && !clientImport.disabled) {
           var clientMenu = modelsPane.querySelector('#wbs-model-client-menu');
@@ -11916,12 +12289,10 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
             .then(openThirdPartyModels).catch(function (error) { toast(error.message || '读取 CC Switch 模型失败', true, root); }).finally(function () { cc.disabled = false; });
           return;
         }
-        var tab = event.target.closest ? event.target.closest('.wbs-model-tab') : null;
-        if (tab) { modelsState.tab = tab.getAttribute('data-model-tab') || 'official'; modelsState.batch = false; modelsState.selected = {}; renderModels(); return; }
         var backup = event.target.closest ? event.target.closest('[data-model-backup]') : null;
         if (backup) {
           api('/api/models/backup', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ index: Number(backup.getAttribute('data-model-backup')) }) })
-            .then(function () { toast('模型已备份到「备选模型」', false, root); modelsState.tab = 'mine'; modelsState.batch = false; modelsState.selected = {}; loadModels(); })
+            .then(function () { toast('模型已备份到「备选模型」', false, root); loadModels(); })
             .catch(function (e) { toast('模型备份失败：' + (e.message || e), true, root); });
           return;
         }
@@ -11989,22 +12360,34 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
           });
           return;
         }
-        var batch = event.target.closest ? event.target.closest('#wbs-model-batch') : null;
-        if (batch) { modelsState.batch = true; modelsState.selected = {}; renderModels(); return; }
-        var checkAll = event.target.closest ? event.target.closest('#wbs-model-check-all') : null;
+        var batch = event.target.closest ? event.target.closest('[data-model-batch]') : null;
+        if (batch) {
+          modelsState.batch = true;
+          modelsState.selected = {};
+          renderModels();
+          batch.closest('.wbs-model-toolbar').querySelector('[data-model-check-all]').focus();
+          return;
+        }
+        var checkAll = event.target.closest ? event.target.closest('[data-model-check-all]') : null;
         if (checkAll) {
-          var all = modelsState.tab === 'official' ? modelsState.official.map(function (m) { return 'official:' + m.index; }) : modelsState.groups.reduce(function (out, group) { return out.concat((group.items || []).map(function (m) { return 'backup:' + m.backupId; })); }, []);
+          var all = modelSelectionKeys();
           var allSelected = all.length > 0 && all.every(function (id) { return modelsState.selected[id]; });
           all.forEach(function (id) { modelsState.selected[id] = !allSelected; });
           renderModels();
           return;
         }
-        var done = event.target.closest ? event.target.closest('#wbs-model-done') : null;
-        if (done) { modelsState.batch = false; modelsState.selected = {}; renderModels(); return; }
-        var batchAction = event.target.closest ? event.target.closest('#wbs-model-batch-action') : null;
+        var done = event.target.closest ? event.target.closest('[data-model-done]') : null;
+        if (done) {
+          modelsState.batch = false;
+          modelsState.selected = {};
+          renderModels();
+          done.closest('.wbs-model-toolbar').querySelector('[data-model-batch]').focus();
+          return;
+        }
+        var batchAction = event.target.closest ? event.target.closest('[data-model-batch-action]') : null;
         if (batchAction && !batchAction.disabled) {
           var ids = Object.keys(modelsState.selected).filter(function (id) { return modelsState.selected[id]; });
-          if (modelsState.tab === 'official') {
+          if (!modelsState.backupsOpen) {
             showModelConfirm('删除当前模型？', '删除后会直接修改官方 models.json，已备份到「备选模型」的配置不会受影响。', function () {
               var indexes = ids.map(function (id) { return Number(id.slice('official:'.length)); });
               api('/api/models/delete-official', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ indexes: indexes }) })
@@ -12025,12 +12408,16 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
             });
           }
         }
-      });
-      modelsPane.addEventListener('change', function (event) {
+      }
+      function handleChange(event) {
         var checkbox = event.target.closest ? event.target.closest('.wbs-model-check') : null;
         if (!checkbox) return;
         modelsState.selected[checkbox.getAttribute('data-model-select')] = checkbox.checked;
         updateModelBatchState();
+      }
+      [modelsPane, modelDialogs].forEach(function (area) {
+        area.addEventListener('click', handleClick);
+        area.addEventListener('change', handleChange);
       });
     }
 
@@ -12043,27 +12430,28 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
     }
     function openModelEdit(backupId) {
       var item = findModelBackup(backupId);
-      var mask = modelsPane.querySelector('#wbs-model-edit');
+      var mask = modelDialogs.querySelector('#wbs-model-edit');
       if (!item || !mask) return;
-      var id = modelsPane.querySelector('#wbs-model-edit-id');
-      var name = modelsPane.querySelector('#wbs-model-edit-name');
-      var url = modelsPane.querySelector('#wbs-model-edit-url');
-      var key = modelsPane.querySelector('#wbs-model-edit-key');
-      var eye = modelsPane.querySelector('#wbs-model-edit-eye');
-      var save = modelsPane.querySelector('#wbs-model-edit-save');
-      var cancel = modelsPane.querySelector('#wbs-model-edit-cancel');
+      var id = modelDialogs.querySelector('#wbs-model-edit-id');
+      var name = modelDialogs.querySelector('#wbs-model-edit-name');
+      var url = modelDialogs.querySelector('#wbs-model-edit-url');
+      var key = modelDialogs.querySelector('#wbs-model-edit-key');
+      var eye = modelDialogs.querySelector('#wbs-model-edit-eye');
+      var save = modelDialogs.querySelector('#wbs-model-edit-save');
+      var cancel = modelDialogs.querySelector('#wbs-model-edit-cancel');
       id.value = item.id || item.name || '';
       name.value = item.name || item.id || '';
       url.value = item.url || '';
       key.value = item.apiKey || '';
-      key.type = 'password';
+      setModelKeyVisible(key, eye, false);
       key.dataset.originalMask = item.apiKey || '';
       save.disabled = false;
-      mask.style.display = '';
-      var close = function () { mask.style.display = 'none'; };
+      var close = showModelDialog(mask, name, function () {
+        key.value = '';
+        delete key.dataset.originalMask;
+      });
       cancel.onclick = close;
-      mask.onclick = function (event) { if (event.target === mask) close(); };
-      eye.onclick = function () { key.type = key.type === 'password' ? 'text' : 'password'; };
+      eye.onclick = function () { setModelKeyVisible(key, eye, key.type === 'password'); };
       save.onclick = function () {
         var patch = { id: id.value, name: name.value, url: url.value };
         if (key.value !== key.dataset.originalMask) patch.apiKey = key.value;
@@ -12357,6 +12745,7 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
       if (!aboutPane) return;
       aboutPane.dataset.built = '1';
       aboutPane.innerHTML =
+        '<section class="wbs-about-sponsors" aria-label="品牌推荐" hidden></section>' +
         '<div class="wbs-pcard wbs-about-update" id="wbs-update-card" style="display:none">' +
           '<div class="wbs-update-head">' +
             '<span class="wbs-update-dot" aria-hidden="true"></span>' +
@@ -12393,6 +12782,14 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
             '</div>' +
           '</div>' +
         '</div>' +
+        (WBS_PROFILE_IS_AI || PROFILE_ID === 'workbuddy-cn' ?
+          '<div class="wbs-pcard wbs-settings-card wbs-startup-update-card">' +
+            '<div class="wbs-settings-row"><label class="wbs-pcard-title" for="wbs-startup-update">禁止客户端启动时自动安装更新</label>' +
+              '<label class="wbs-switch"><input type="checkbox" role="switch" id="wbs-startup-update" aria-describedby="wbs-startup-update-help" disabled><span class="wbs-switch-slider"></span></label>' +
+            '</div>' +
+            '<div class="wbs-pcard-sub" id="wbs-startup-update-help">开启后，客户端下次启动时会跳过静默安装和自动重启。后台仍可能检查、下载或提示更新，也可手动安装。</div>' +
+            '<div class="wbs-pcard-sub" id="wbs-startup-update-status" role="status">正在读取设置…</div>' +
+          '</div>' : '') +
         (WBS_PLATFORM === 'win32' && WBS_PROFILE_IS_AI ?
           '<div class="wbs-pcard wbs-settings-card wbs-rendering-card">' +
             '<div class="wbs-settings-row"><label class="wbs-pcard-title" for="wbs-software-rendering">软件渲染（闪屏兼容）</label>' +
@@ -12437,6 +12834,7 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
         '</div>' +
         '';
 
+      syncAboutAds();
       // 回拉 /api/about 填充信息（失败时保留硬编码占位）
       var ver = aboutPane.querySelector('#wbs-about-ver');
       if (ver) ver.textContent = 'v' + (WBS_VERSION && WBS_VERSION.indexOf('__WBS_') !== 0 ? WBS_VERSION : '');
@@ -12479,11 +12877,57 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
         });
       }
       wireTelemetrySettings();
+      panel.__wbsRefreshStartupAutoUpdateSettings = wireStartupAutoUpdateSettings();
       wireClientLaunchSettings();
       wireClientTempCleanup();
       acRenderMonitorLogModal();
       // 自动更新：检查 + 红点 + 更新卡片
       checkForUpdate();
+    }
+
+    function wireStartupAutoUpdateSettings() {
+      var toggle = aboutPane.querySelector('#wbs-startup-update');
+      if (!toggle) return null;
+      var status = aboutPane.querySelector('#wbs-startup-update-status');
+      var settings = null;
+      var saved = false;
+      var busy = false;
+      toggle.addEventListener('change', async function () {
+        if (!settings || busy) return;
+        var next = toggle.checked;
+        busy = toggle.disabled = true;
+        status.textContent = '保存中…';
+        try {
+          await settings.setDisabled(next);
+          saved = next;
+          status.textContent = '已保存，下次启动客户端时生效';
+        } catch (_) {
+          toggle.checked = saved;
+          status.textContent = '设置保存失败，请重试';
+        } finally {
+          busy = toggle.disabled = false;
+        }
+      });
+      return async function () {
+        if (busy) return;
+        busy = toggle.disabled = true;
+        status.textContent = '正在读取设置…';
+        try {
+          settings = WBS_COMPAT.findStartupAutoUpdateSettings(document);
+          if (!settings) {
+            status.textContent = '当前客户端暂无法读取启动更新设置';
+            return;
+          }
+          saved = await settings.isDisabled();
+          toggle.checked = saved;
+          toggle.disabled = false;
+          status.textContent = '';
+        } catch (_) {
+          status.textContent = '设置读取失败，请重新打开面板';
+        } finally {
+          busy = false;
+        }
+      };
     }
 
     function wireClientTempCleanup() {
@@ -13498,6 +13942,9 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
       }
       fabQuietMode.wake();
       if (open) {
+        if (newlyOpened && panel.__wbsRefreshStartupAutoUpdateSettings && aboutPane.classList.contains('active')) {
+          panel.__wbsRefreshStartupAutoUpdateSettings();
+        }
         if (newlyOpened) refreshSessionsSilently();
         if (newlyOpened && typeof automationPane !== 'undefined' && automationPane && automationPane.__wbsRefreshDiscovery) automationPane.__wbsRefreshDiscovery();
         else if (newlyOpened && typeof preloadAutomationDiscovery === 'function') preloadAutomationDiscovery().catch(function () {});
@@ -13645,6 +14092,11 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
     };
     listen(window, 'workdaddy:panel-open', panelOpenBridge);
     registerDisposer(function () { try { window.removeEventListener('workdaddy:panel-open', panelOpenBridge); } catch (_) {} });
+    if (WBS_SPONSOR_ADS_ENABLED) {
+      installModelPickerAds();
+      loadSponsorAds();
+      setBuildInterval(loadSponsorAds, 60 * 60 * 1000);
+    }
 
     // 登录新账号：弹窗二选一 —— 方法一 假退出当前账号 / 方法二 无感登录
     if (logoutBtn) logoutBtn.addEventListener('click', function () {
@@ -19570,7 +20022,8 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
     '.wbs-language-card .wbs-pcard-title{margin-bottom:0}',
     '.wbs-rendering-card .wbs-pcard-title{margin-bottom:0;min-width:0}',
     '.wbs-client-temp-card .wbs-pcard-sub{margin-top:6px;line-height:1.6;color:var(--wb-color-text-secondary);white-space:normal;overflow-wrap:anywhere}.wbs-client-temp-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.wbs-client-temp-actions button{min-width:80px}.wbs-client-temp-actions button:disabled{opacity:.5;cursor:default}.wbs-client-temp-actions button:focus-visible,.wbs-client-temp-mask button:focus-visible{outline:2px solid var(--wb-accent-primary,var(--wb-color-text-primary));outline-offset:2px}.wbs-client-temp-mask{pointer-events:auto;padding:12px;box-sizing:border-box}.wbs-client-temp-mask .wbs-modal{max-height:calc(100vh - 24px);overflow:auto;box-sizing:border-box}.wbs-client-temp-mask .wbs-modal-body{line-height:1.6;white-space:normal;overflow-wrap:anywhere}',
-    '.wbs-rendering-card .wbs-pcard-sub{margin-top:6px;line-height:1.6;color:var(--wb-color-text-secondary);white-space:normal;overflow-wrap:anywhere}',
+    '.wbs-rendering-card .wbs-pcard-sub,.wbs-startup-update-card .wbs-pcard-sub{margin-top:6px;line-height:1.6;color:var(--wb-color-text-secondary);white-space:normal;overflow-wrap:anywhere}',
+    '.wbs-startup-update-card [role=status]:empty{margin-top:0}',
     '.wbs-lang-seg{flex:0 0 auto;width:auto;margin-bottom:0}',
     '.wbs-lang-seg .wbs-sess-seg-btn{padding:6px 14px}',
     '.wbs-head{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 12px;border-bottom:1px solid var(--wb-border-subtle,#f0f0f0);background:color-mix(in srgb,var(--wb-bg-secondary,#fff) 30%,transparent)}',
@@ -19969,17 +20422,22 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
     '.wbs-sess-summary-auto::before,.wbs-sess-summary-size::before{content:"·";margin-right:5px;opacity:.7}',
     '.wbs-sess-summary-selected{font-size:11px;color:var(--wb-icon-tertiary,#999);white-space:nowrap}',
     '.wbs-model-card{display:flex;flex:1;flex-direction:column;min-height:0;padding:10px 12px 12px}',
-    '.wbs-model-tabs{display:flex;gap:4px;padding:3px;margin-bottom:10px;border-radius:10px;background:var(--wb-bg-tertiary,#f0f0f0)}',
-    '.wbs-model-tab{display:flex;align-items:center;justify-content:center;gap:7px;flex:1;min-width:0;padding:9px 8px;border:0;border-radius:8px;background:transparent;color:var(--wb-icon-secondary,#666);font-size:14px;font-weight:650;line-height:1;font-family:inherit;cursor:pointer;transition:background .15s,color .15s}',
-    '.wbs-model-tab:hover{color:var(--wb-color-text-primary,#1f1f1f)}',
-    '.wbs-model-tab.active{background:var(--wb-button-primary-bg,#1f1f1f);color:var(--wb-button-primary-fg,#fff);box-shadow:0 1px 4px rgba(0,0,0,.16)}',
-    '.wbs-model-tab-count{font-size:12px;opacity:.72;font-variant-numeric:tabular-nums}',
+    '.wbs-model-heading{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px}',
+    '.wbs-model-heading h2{flex:1;margin:0;font-size:14px;font-weight:650;color:var(--wb-color-text-primary)}',
+    '.wbs-model-heading button{min-height:30px}',
+    '.wbs-model-heading .wbs-model-add-button{margin:0;padding:5px 10px}',
+    '.wbs-model-card [hidden],.wbs-model-dialogs [hidden]{display:none!important}',
     '.wbs-model-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:6px;min-height:28px;margin-bottom:7px}',
-    '.wbs-model-toolbar-spacer{flex:1}',
-    '.wbs-model-imports{display:flex;align-items:center;gap:5px;flex-wrap:wrap}',
+    '.wbs-model-imports{display:inline-flex;align-items:center;flex-shrink:0}',
+    '.wbs-model-imports .wbs-sess-bbtn{white-space:nowrap}',
+    '.wbs-model-imports .wbs-model-client-import>.wbs-sess-bbtn{border-top-right-radius:0;border-bottom-right-radius:0}',
+    '.wbs-model-imports .wbs-model-third-party>.wbs-sess-bbtn{margin-left:-1px;border-top-left-radius:0;border-bottom-left-radius:0}',
+    '.wbs-model-imports .wbs-sess-bbtn:focus-visible{position:relative;z-index:1}',
+    '#wbs-model-count{margin-left:auto}',
     '.wbs-model-import:disabled{opacity:.5;cursor:not-allowed}',
     '.wbs-model-third-party,.wbs-model-client-import{position:relative;display:inline-flex}',
     '.wbs-model-source-menu{position:absolute;right:0;top:calc(100% + 4px);z-index:10;min-width:120px;padding:4px;border:1px solid var(--wb-border-default,#ddd);border-radius:8px;background:var(--wb-bg-popover,#fff);box-shadow:0 6px 20px rgba(0,0,0,.16)}',
+    '.wbs-model-client-import .wbs-model-source-menu{right:auto;left:0}',
     '.wbs-model-source-menu button{width:100%;padding:8px;text-align:left;border:0;border-radius:5px;background:transparent;color:var(--wb-color-text-primary,#222);font:inherit;font-size:12px;cursor:pointer}',
     '.wbs-model-source-menu button:hover,.wbs-model-source-menu button:focus-visible{background:var(--wb-bg-hover,#f3f3f3)}',
     '.wbs-modal.wbs-model-import-modal{width:640px;max-width:calc(100vw - 32px);box-sizing:border-box;max-height:88vh;display:flex;flex-direction:column}',
@@ -20001,10 +20459,10 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
     '.wbs-model-import-modal button:disabled{opacity:.45;cursor:default}',
 
     '.wbs-model-count{font-size:13px;color:var(--wb-icon-tertiary,#888)}',
-    '.wbs-model-batchbar{display:flex;align-items:center;gap:5px;flex-wrap:nowrap;margin:0;padding:0;border:none;background:transparent}',
+    '.wbs-model-batchbar{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin:0;padding:0;border:none;background:transparent}',
     '.wbs-model-batch-count{font-size:11px;color:var(--wb-icon-tertiary,#999);white-space:nowrap}',
     '.wbs-model-batch-action:disabled{opacity:.45;cursor:not-allowed}',
-    '.wbs-model-toolbar .wbs-sess-bbtn,#wbs-model-batchbar .wbs-sess-bbtn{height:30px;padding:0 12px}',
+    '.wbs-model-toolbar .wbs-sess-bbtn{height:30px;padding:0 12px}',
     '.wbs-sess-batch-count{font-size:11px;color:var(--wb-icon-tertiary,#999);white-space:nowrap}',
     '.wbs-model-list{display:flex;flex:1;min-height:0;flex-direction:column;gap:6px;max-height:none;overflow-y:auto;scrollbar-width:thin;scrollbar-color:transparent transparent}',
     '.wbs-model-list:hover{scrollbar-color:rgba(128,128,128,.45) transparent}',
@@ -20056,12 +20514,32 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
     '.wbs-model-edit-modal{width:min(390px,calc(100vw - 36px))}',
     '.wbs-model-edit-form{display:flex;flex-direction:column;gap:11px;margin-bottom:20px}',
     '.wbs-model-edit-field{display:flex;flex-direction:column;gap:5px;font-size:11px;color:var(--wb-icon-secondary,#666)}',
-    '.wbs-model-edit-field input{box-sizing:border-box;width:100%;min-height:32px;padding:6px 9px;border:1px solid var(--wb-border-default,#e5e5e5);border-radius:8px;background:var(--wb-bg-secondary,#fff);color:var(--wb-color-text-primary,#1f1f1f);font:inherit;outline:none}',
-    '.wbs-model-edit-field input:focus{border-color:var(--wb-button-primary-bg,#1f1f1f);box-shadow:0 0 0 2px color-mix(in srgb,var(--wb-button-primary-bg,#1f1f1f) 16%,transparent)}',
+    '.wbs-model-edit-field :is(input,select){box-sizing:border-box;width:100%;min-width:0;min-height:32px;padding:6px 9px;border:1px solid var(--wb-border-default,#e5e5e5);border-radius:8px;background:var(--wb-bg-secondary,#fff);color:var(--wb-color-text-primary,#1f1f1f);font:inherit}',
+    '.wbs-model-edit-field :is(input,select):focus-visible{outline:2px solid var(--wb-button-primary-bg);outline-offset:1px}',
+    '.wbs-model-dialogs > .wbs-modal-mask{pointer-events:auto;padding:var(--wbs-model-dialog-insets,12px);box-sizing:border-box}',
+    '.wbs-model-dialogs .wbs-modal{box-sizing:border-box;max-width:100%;max-height:100%;overflow:auto;overscroll-behavior:contain}',
+    '.wbs-model-dialogs .wbs-model-backups-modal{width:600px;height:min(540px,100%);display:flex;flex-direction:column;overflow:hidden}',
+    '.wbs-model-backups-modal .wbs-model-list{overscroll-behavior:contain}',
+    '.wbs-model-dialogs .wbs-model-add-modal{width:560px}',
+    '.wbs-model-add-modal .wbs-model-edit-form{margin-bottom:14px}',
+    '.wbs-model-add-modal .wbs-modal-actions{flex-wrap:wrap}',
+    '.wbs-model-add-modal [data-model-add-test]{margin-right:auto}',
+    '.wbs-model-add-modal button:disabled{opacity:.55;cursor:wait}',
+    '.wbs-model-key-label{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}',
+    '.wbs-model-preset-link{color:var(--wb-color-text-secondary);text-underline-offset:2px}',
+    '.wbs-model-presets{display:grid;gap:6px;max-height:185px;overflow:auto;padding:2px;overscroll-behavior:contain}.wbs-model-presets[hidden]{display:none}',
+    '.wbs-model-preset{min-height:52px}',
+    '.wbs-model-form-heading{min-height:20px;display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--wb-color-text-secondary);font-size:12px;font-weight:600}',
+    '.wbs-model-use-custom{padding:2px 0;border:0;background:transparent;color:var(--wb-color-text-secondary);font:inherit;cursor:pointer}',
+    '.wbs-model-use-custom:hover{color:var(--wb-color-text-primary);text-decoration:underline;text-underline-offset:2px}',
+    '.wbs-model-form-columns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:10px}',
+    '.wbs-model-form-status{font-size:12px;color:var(--wb-color-text-secondary);overflow-wrap:anywhere}',
+    '.wbs-model-form-status:empty{display:none}',
+    ':is(html.cb-dark,html[data-theme="dark"],body[data-vscode-theme-name*="dark" i],body[data-vscode-theme-name*="night" i]) .wbs-model-add-modal{color-scheme:dark}',
     '.wbs-secret-wrap,.wbs-model-secret-wrap{position:relative;display:block}',
     '.wbs-model-secret-wrap input{padding-right:34px}',
     '.wbs-model-eye{position:absolute;right:4px;top:3px;width:27px;height:27px;display:flex;align-items:center;justify-content:center;border:0;border-radius:6px;background:transparent;color:var(--wb-icon-tertiary,#888);cursor:pointer}',
-    '.wbs-model-eye:hover{background:var(--wb-bg-hover,#f5f5f5);color:var(--wb-color-text-primary,#1f1f1f)}',
+    '.wbs-model-eye:hover,.wbs-model-eye[aria-pressed="true"]{background:var(--wb-bg-hover,#f5f5f5);color:var(--wb-color-text-primary,#1f1f1f)}',
     '.wbs-model-edit-field small{font-size:10px;color:var(--wb-icon-tertiary,#999)}',
     '.wbs-sess-list{flex:1 1 auto;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:6px;margin-bottom:8px;scrollbar-width:thin;scrollbar-color:transparent transparent}',
     '.wbs-sess-list:hover{scrollbar-color:rgba(128,128,128,.45) transparent}',
@@ -20174,6 +20652,34 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
     '.wbs-sleep-mode-name{font-size:12px;font-weight:600;color:var(--wb-color-text-primary,#1f1f1f);white-space:nowrap}',
     '.wbs-sleep-mode-hint{font-size:11px;color:var(--wb-icon-tertiary,#999);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
     /* 关于页：项目信息卡（名字/标语/原理徽章/介绍 + 支持项目入口 + 版本） */
+    '.wbs-sponsor-ad{box-sizing:border-box;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;min-width:0;padding:7px 9px;border:1px solid color-mix(in srgb,var(--wb-accent-blue,#4f86ff) 24%,var(--wb-border-default,#ddd));border-radius:9px;background:color-mix(in srgb,var(--wb-accent-blue,#4f86ff) 7%,var(--wb-bg-popover,#fff));color:var(--wb-color-text-primary,#222);font:inherit;font-size:12px;text-align:left;text-decoration:none;overflow-wrap:anywhere}',
+    '.wbs-sponsor-ad:is(a,button){cursor:pointer}',
+    '.wbs-sponsor-ad:is(a,button):hover{border-color:color-mix(in srgb,var(--wb-accent-blue,#4f86ff) 55%,var(--wb-border-default,#ddd))}',
+    '.wbs-sponsor-ad-icon{display:grid;place-items:center;width:36px;height:36px;border-radius:8px;background:var(--wb-palette-white-90,#f7f9ff)}',
+    '.wbs-sponsor-ad-icon img{display:block;width:36px;height:36px;object-fit:contain}',
+    '.wbs-sponsor-ad-copy{container:wbs-sponsor-copy / inline-size;display:flex;flex-direction:column;gap:3px;min-width:0;line-height:1.25}',
+    '.wbs-sponsor-ad-copy strong{font-weight:650}',
+    '.wbs-sponsor-ad-copy span{color:var(--wb-color-text-secondary,#585858);font-size:11px}',
+    '.wbs-sponsor-offer-short{display:none}',
+    '@container wbs-sponsor-copy (max-width:124px){.wbs-sponsor-offer{display:none}.wbs-sponsor-offer-short{display:block}}',
+    '@container wbs-sponsor-copy (max-width:168px){html[data-wbs-language="en"] .wbs-sponsor-offer{display:none}html[data-wbs-language="en"] .wbs-sponsor-offer-short{display:block}}',
+    '.wbs-sponsor-ad-action{padding:4px 7px;border:1px solid var(--wb-border-default,#ddd);border-radius:6px;background:var(--wb-bg-popover,#fff);color:var(--wb-color-text-primary,#222);font-size:11px}',
+    '.wbs-sponsor-ad-action-icon{display:grid;place-items:center;width:24px;height:24px;padding:0;border:0;background:transparent;color:var(--wb-icon-secondary,#555)}',
+    '.wbs-sponsor-ad-flat{border:0;background:transparent}',
+    '.wbs-sponsor-ad-flat:hover{background:var(--wb-bg-hover,transparent)}',
+    '.wbs-sponsor-ad-flat .wbs-sponsor-ad-icon{background:transparent}',
+    '.wbs-model-picker-ads{display:flex;flex:none;flex-direction:column;max-height:156px;overflow:auto;overscroll-behavior:contain}',
+    '.wbs-model-picker-ad{flex:none;min-height:32px;margin:2px 8px 4px;padding:2px 4px;gap:6px;border-radius:6px}',
+    '.wbs-model-picker-ad .wbs-sponsor-ad-icon,.wbs-model-picker-ad .wbs-sponsor-ad-icon img{width:24px;height:24px}',
+    '.wbs-model-picker-ad .wbs-sponsor-ad-copy{gap:1px;line-height:1.1}',
+    '.wbs-sponsor-ad:focus-visible,.wbs-about-sponsor-banner:focus-visible,.wbs-model-use-custom:focus-visible{outline:2px solid var(--wb-button-primary-bg,currentColor);outline-offset:1px}',
+    '.wbs-about-sponsors{padding:12px;margin-bottom:8px}',
+    '.wbs-about-sponsor-banner{display:block;overflow:hidden;max-width:720px;margin:0 auto 8px;border-radius:11px;text-decoration:none}',
+    '.wbs-about-sponsor-art{display:block;width:100%;height:auto;margin-inline:auto;object-fit:contain;object-position:center}',
+    '.wbs-about-sponsor-caption{display:block;padding:4px;color:var(--wb-color-text-secondary,currentColor);text-align:center;overflow-wrap:anywhere}',
+    '.wbs-about-sponsor-list{margin:0;padding:0;list-style:none}',
+    '.wbs-about-sponsor-list .wbs-sponsor-ad{min-height:52px}',
+    '.wbs-about-sponsor-list>li+li{margin-top:6px}',
     '.wbs-about-hero{display:flex;flex-direction:column;align-items:center;gap:8px;padding:20px 16px 16px}',
     '.wbs-about-brand{display:inline-flex;align-items:center;gap:8px;min-width:0}.wbs-about-logo{display:block;width:32px;height:32px;flex:0 0 32px;border-radius:9px;object-fit:cover;box-shadow:0 0 0 1px var(--wb-border-subtle,rgba(0,0,0,.08))}',
     '.wbs-about-name{font-size:18px;font-weight:700;letter-spacing:.3px;color:var(--wb-color-text-primary,#1f1f1f)}',

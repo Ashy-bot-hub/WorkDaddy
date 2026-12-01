@@ -136,6 +136,8 @@ const {
   workbuddyModelsFile,
   listOfficialModels,
   readOfficialModel,
+  normalizeCustomModel,
+  addCustomModel,
   deleteOfficialModels,
   listModelBackups,
   backupOfficialModel,
@@ -244,6 +246,7 @@ const { previewPackage, PACKAGE_FORMAT_VERSION } = require('./automation-package
 const { exportTasks, importTasks, readTransferBody } = require('./automation-transfer.js');
 const { createAutomationDiscovery } = require('./automation-discovery.js');
 const { createAutomationLikesClient } = require('./automation-likes.js');
+const { createSponsorCache } = require('./sponsor-cache.js');
 const { createOfficialAutomationSync } = require('./official-automation-sync.js');
 
 const { createAutomationNotifier } = require('./toast-options.js');
@@ -549,9 +552,10 @@ const primaryAccountStore = createPrimaryAccountStore(DATA_DIR, (uid) => fs.exis
 // #507: explicit cleanup of old Windows client temp files, only before a verified cold launch.
 // 1.2.81：在共享目标分支加入视频壁纸及失败重试、主题路径边界修复。
 // 1.2.85：成长计划连续登录奖励支持在面板内直接领取到对应账号。
-const DAEMON_VERSION = '1.3.9';
-const DAEMON_BUILD_ID = 'release-1.3.9-windows-session-compat';
+const DAEMON_VERSION = '1.3.14';
+const DAEMON_BUILD_ID = 'release-1.3.14-shared-model-ads';
 const usageReporter = createUsageReporter({ profile: PROFILE.id, version: DAEMON_VERSION });
+const sponsorCache = createSponsorCache({ dataDir: sharedDataDir() });
 configureAutomationRuntime({version: DAEMON_VERSION, profileId: PROFILE.id, platform: process.platform});
 const automationDiscovery = createAutomationDiscovery({
   // Public source metadata is shared; compatibility and installed tasks stay profile-specific.
@@ -4802,6 +4806,8 @@ function buildInjectScript() {
     .replace(/__WBS_AVATAR_LOGO__/g, 'data:image/svg+xml;base64,' + fs.readFileSync(path.join(__dirname, 'assets', 'workdaddy-app-icon-source.svg')).toString('base64'))
     .replace(/__WBS_LOGO__/g, 'data:image/svg+xml;base64,' + fs.readFileSync(path.join(__dirname, 'assets', 'workdaddy-logo.svg')).toString('base64'))
     .replace(/__WBS_BUDDY_MARK__/g, 'data:image/svg+xml;base64,' + fs.readFileSync(path.join(__dirname, 'assets', 'workbuddy-buddy-mark.svg')).toString('base64'))
+    .replace(/__WBS_SPONSOR_LOGO__/g, 'data:image/webp;base64,' + fs.readFileSync(path.join(__dirname, 'assets', 'daddy-ai-logo.webp')).toString('base64'))
+    .replace(/__WBS_SPONSOR_BANNER__/g, 'data:image/webp;base64,' + fs.readFileSync(path.join(__dirname, 'assets', 'daddy-ai-banner.webp')).toString('base64'))
     .replace(/__WBS_PLATFORM__/g, JSON.stringify(process.platform));
 }
 
@@ -10646,6 +10652,10 @@ function handleApi(req, res) {
     return json(res, 401, { ok: false, error: '本地 API 未授权' });
   }
 
+  if (req.method === 'GET' && p === '/api/ads') {
+    return sponsorCache.refresh().then(() => json(res, 200, sponsorCache.snapshot(url.searchParams.get('revision'))));
+  }
+
   if (req.method === 'POST' && p === '/api/inject') {
     return injectWidgetManual().then(
       (info) => json(res, 200, { ok: true, mounted: !!(info && info.mounted) }),
@@ -12499,6 +12509,45 @@ function handleApi(req, res) {
       officialError = e.message;
     }
     return json(res, 200, { ok: true, file: workbuddyModelsFile(), official, officialError, backups: listModelBackups(DATA_DIR), imports: listInstalledModelSources(PROFILE.id) });
+  }
+  if (req.method === 'POST' && p === '/api/models/add') {
+    return readBody(req).then(body => {
+      try {
+        return json(res, 200, { ok: true, ...addCustomModel(workbuddyModelsFile(), body) });
+      } catch (e) {
+        return json(res, 400, { ok: false, error: e.message });
+      }
+    });
+  }
+  if (req.method === 'POST' && p === '/api/models/test-draft') {
+    return readBody(req).then(async body => {
+      let model;
+      try { model = normalizeCustomModel(body); }
+      catch (e) { return json(res, 400, { ok: false, error: e.message }); }
+      try {
+        const response = await fetch(model.url, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json', Authorization: 'Bearer ' + model.apiKey },
+          body: JSON.stringify({ model: model.id, messages: [{ role: 'user', content: 'Reply with OK.' }], stream: false }),
+          redirect: 'manual',
+          signal: AbortSignal.timeout(15000),
+        });
+        if (!response.ok) {
+          await response.body?.cancel().catch(() => {});
+          const status = response.status;
+          const error = status === 401 || status === 403 ? `请检查 API Key 和模型权限（HTTP ${status}）` : `供应商返回 HTTP ${status}，请检查接口地址和模型 ID`;
+          return json(res, 400, { ok: false, error });
+        }
+        const result = await response.json().catch(() => null);
+        const message = result?.choices?.[0]?.message;
+        if (!message || typeof message !== 'object' || Array.isArray(message)) {
+          return json(res, 400, { ok: false, error: '供应商未返回有效的 Chat Completions 响应' });
+        }
+        return json(res, 200, { ok: true });
+      } catch (_) {
+        return json(res, 400, { ok: false, error: '连接失败或超时，请检查接口地址和网络' });
+      }
+    });
   }
   if (req.method === 'POST' && p === '/api/models/import') {
     return readBody(req).then((body) => {

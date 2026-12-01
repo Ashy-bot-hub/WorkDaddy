@@ -119,7 +119,7 @@ test('account masking preference persists per WorkDaddy profile', () => {
 test('dynamic errors are escaped and check-in messages never enter badge HTML', () => {
   assert.doesNotMatch(sourceBetween('function checkinHtml', 'function el(tag'), /c\.message|esc\(msg\)/);
   assert.match(source, /会话加载失败: ' \+ esc\(e\.message \|\| e\)/);
-  assert.match(source, /模型加载失败：' \+ esc\(e\.message \|\| e\)/);
+  assert.match(source, /模型加载失败：' \+ esc\(modelsState\.loadError\)/);
   assert.match(source, /无法连接本地服务: ' \+ esc\(e\.message \|\| e\)/);
   assert.doesNotMatch(source, /innerHTML\s*=\s*'[^\n]*'\s*\+\s*\(e\.message \|\| e\)/);
 });

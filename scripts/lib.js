@@ -676,6 +676,48 @@ function readOfficialModel(file = workbuddyModelsFile(), index) {
   return model;
 }
 
+function normalizeCustomModel(input) {
+  const id = typeof input?.id === 'string' ? input.id.trim() : '';
+  if (!id || id.length > 256 || /[\x00-\x1f\x7f]/.test(id)) throw new Error('请填写有效的模型 ID');
+  const apiKey = typeof input?.apiKey === 'string' ? input.apiKey.trim() : '';
+  if (!apiKey || apiKey.length > 4096 || !/^[\x21-\x7e]+$/.test(apiKey)) throw new Error('请填写有效的 API Key');
+
+  const address = typeof input?.url === 'string' ? input.url.trim() : '';
+  let url;
+  try {
+    if (address.length > 2048 || !/^https?:\/\//i.test(address) || /[\s?#\\]/.test(address)) throw new Error();
+    url = new URL(address);
+    if (url.username || url.password) throw new Error();
+    const base = url.pathname.replace(/\/+$/, '');
+    if (/\/(?:responses|messages)$/i.test(base)) throw new Error();
+    url.pathname = /\/chat\/completions$/i.test(base) ? base : (base || '/v1') + '/chat/completions';
+  } catch (_) {
+    throw new Error('接口地址需为不含凭据或查询参数的 OpenAI 兼容 HTTP(S) 地址');
+  }
+
+  return {
+    id, name: id, vendor: 'Custom', url: url.toString(), apiKey, useCustomProtocol: false,
+    supportsToolCall: input.supportsToolCall !== false,
+    supportsImages: input.supportsImages === true,
+    supportsReasoning: input.supportsReasoning === true,
+  };
+}
+
+function addCustomModel(file, input) {
+  const model = normalizeCustomModel(input);
+  let parsed;
+  try { parsed = readModelsFile(file); }
+  catch (_) { throw new Error('无法读取当前模型配置'); }
+  const sameId = entry => String(entry?.id || entry?.name || '').trim() === model.id;
+  const index = parsed.models.findIndex(sameId);
+  if (index >= 0 && input.replace !== true) return { confirmationRequired: true };
+  const next = parsed.models.filter(entry => !sameId(entry));
+  next.splice(index < 0 ? next.length : index, 0, model);
+  try { writeModelsFile(parsed, next); }
+  catch (_) { throw new Error('无法写入模型配置'); }
+  return { replaced: index >= 0 };
+}
+
 function deleteOfficialModels(file = workbuddyModelsFile(), indexes) {
   const parsed = readModelsFile(file);
   const positions = Array.isArray(indexes)
@@ -2155,6 +2197,8 @@ module.exports = {
   checkinDisplayValue,
   listOfficialModels,
   readOfficialModel,
+  normalizeCustomModel,
+  addCustomModel,
   readModelBackup,
   deleteOfficialModels,
   listModelBackups,

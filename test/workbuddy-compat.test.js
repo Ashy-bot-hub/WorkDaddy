@@ -57,6 +57,67 @@ test('queue adapter selection prefers prototype-capable modern adapter and retai
   assert.deepEqual(compat.findQueueAdapter(legacyDocument), { kind: 'legacy', adapter: legacyAdapter });
 });
 
+function startupAutoUpdateDocument(adapter) {
+  const root = visibleElement();
+  root.__reactFiber$test = { memoizedProps: { adapter }, return: null };
+  return { querySelector(selector) { return selector === '#root > div' ? root : null; } };
+}
+
+test('startup auto-update setting uses the official adapter without requiring queue support', async () => {
+  let userSetting;
+  const saved = [];
+  const adapter = Object.create({
+    async saveStartupForceAutoUpdate({ enabled }) {
+      saved.push(enabled);
+      userSetting = enabled;
+    },
+  });
+  adapter.daemonClient = {
+    async configGet(key) {
+      assert.equal(key, 'startupForceAutoUpdate');
+      return userSetting;
+    },
+  };
+  const settings = compat.findStartupAutoUpdateSettings(startupAutoUpdateDocument(adapter));
+  await settings.setDisabled(true);
+  assert.equal(await settings.isDisabled(), true);
+  await settings.setDisabled(false);
+  assert.equal(await settings.isDisabled(), false);
+  assert.deepEqual(saved, [false, true]);
+});
+
+test('unset startup auto-update setting follows the official default precedence', async () => {
+  let cachedDefault = false;
+  let product = { productFeatures: { StartupForceAutoUpdateDefault: true } };
+  const settings = compat.findStartupAutoUpdateSettings(startupAutoUpdateDocument({
+    async saveStartupForceAutoUpdate() {},
+    daemonClient: {
+      async configGet(key) {
+        return key === 'startupForceAutoUpdateSystemDefault' ? cachedDefault : undefined;
+      },
+      async getProductConfiguration() { return product; },
+    },
+  }));
+  assert.equal(await settings.isDisabled(), false);
+  product = { updates: { startupForceAutoUpdate: true } };
+  assert.equal(await settings.isDisabled(), true);
+  cachedDefault = undefined;
+  product.updates.startupForceAutoUpdate = false;
+  assert.equal(await settings.isDisabled(), true);
+  product = {};
+  assert.equal(await settings.isDisabled(), false);
+});
+
+test('startup auto-update settings report missing adapters and propagate write failures', async () => {
+  assert.equal(compat.findStartupAutoUpdateSettings(startupAutoUpdateDocument({})), null);
+  const settings = compat.findStartupAutoUpdateSettings(startupAutoUpdateDocument({
+    async saveStartupForceAutoUpdate() { throw new Error('unavailable'); },
+    daemonClient: { async configGet() { return true; } },
+  }));
+  await assert.rejects(settings.setDisabled(true), /unavailable/);
+  assert.equal(await settings.isDisabled(), false);
+});
+
 test('conversation activation exposes the official session lookup and jump event', async () => {
   const emitted = [];
   const modernAdapter = Object.create({
