@@ -18,6 +18,12 @@ CodeBuddy 支持范围为 **Electron 智能体窗口**，不包含 VS Code 编�
 
 > 想在这里展示你的品牌？[查看赞助与合作方式](https://workdaddy.dev/sponsor/)，或发邮件至 [contact@workdaddy.dev](mailto:contact@workdaddy.dev)。
 
+<a href="https://runapi.host/register?aff=FawE"><img src="docs/images/runapi-banner.jpg" alt="RunAPI 赞助横幅" width="100%"></a>
+
+RunAPI 是高效稳定的 API OpenRouter 平替平台，一个 API Key 即可访问 OpenAI、Claude、Gemini、DeepSeek、Grok 等 150+ 主流模型，低至 1 折，极其稳定，可以无缝兼容 Claude Code、OpenClaw 等工具。
+
+> **[RunAPI](https://runapi.host/register?aff=FawE) 为 WorkDaddy 用户提供专属福利：首次充值享受 9 折优惠**
+
 <table>
 <tr>
 <td width="180" align="center" valign="middle">
