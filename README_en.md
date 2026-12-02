@@ -18,22 +18,47 @@ CodeBuddy support targets its **Electron agent window**, not the VS Code editor 
 
 > Want to be featured here? Contact [contact@workdaddy.dev]().
 
-<a href="https://runapi.host/register?aff=FawE"><img src="docs/images/runapi-banner.jpg" alt="RunAPI sponsor banner" width="100%"></a>
+<table align="center">
+<tr>
+  <td width="600">
+    <div align="center"><a href="https://runapi.host/register?aff=FawE"><img src="docs/images/runapi-banner.jpg" alt="RunAPI sponsor banner" width="99.2%"></a></div>
+    <sub>
+      RunAPI is a fast, reliable alternative to OpenRouter. One API key gives you access to over 150 popular models, including OpenAI models, Claude, Gemini, DeepSeek, and Grok, with discounts of up to 90%. It works with tools such as Claude Code and OpenClaw.
+      <br>
+      <strong>WorkDaddy users get 10% off their first top-up with <a href="https://runapi.host/register?aff=FawE">RunAPI</a>.</strong>
+    </sub>
+  </td>
+</tr>
+</table>
 
-RunAPI is a fast, reliable alternative to OpenRouter. One API key gives you access to over 150 popular models, including OpenAI models, Claude, Gemini, DeepSeek, and Grok, with discounts of up to 90%. It works with tools such as Claude Code and OpenClaw.
+<table align="center">
+<tr>
+  <td width="600">
+    <div align="center"><a href="https://pateway.ai/?ch=v0m00o"><img src="docs/images/patewayai-banner-cn-4k.png" alt="PatewayAI sponsor banner" width="99.2%"></a></div>
+    <sub>
+      <a href="https://pateway.ai/?ch=v0m00o">PatewayAI</a> is an API relay for experienced AI developers with full support for the Claude and GPT families and leading Chinese models. Every model is sourced from official, high-quality channels, with full model capabilities, genuine responses, and transparent billing records. Economy mode can cost as little as 5% of the standard rate. Sign up through this link for trial credits and earn free credits through occasional promotions. PatewayAI also offers enterprise-grade concurrency, a dedicated admin console, formal contracts and invoices, and up to US$150 in two-way referral rewards.
+    </sub>
+  </td>
+</tr>
+</table>
 
-> **WorkDaddy users get 10% off their first top-up with [RunAPI](https://runapi.host/register?aff=FawE).**
-
-<a href="https://pateway.ai/?ch=v0m00o"><img src="docs/images/patewayai-banner-cn-4k.png" alt="PatewayAI sponsor banner" width="100%"></a>
-
-[PatewayAI](https://pateway.ai/?ch=v0m00o) is an API relay for experienced AI developers with full support for the Claude and GPT families and leading Chinese models. Every model is sourced from official, high-quality channels, with full model capabilities, genuine responses, and transparent billing records. Economy mode can cost as little as 5% of the standard rate. Sign up through this link for trial credits and earn free credits through occasional promotions. PatewayAI also offers enterprise-grade concurrency, a dedicated admin console, formal contracts and invoices, and up to US$150 in two-way referral rewards.
+<table align="center">
+<tr>
+  <td width="600">
+    <div align="center"><a href="https://gola.apimart.ai/k-FyFQn7"><img src="docs/images/apimart.png" alt="APIMart sponsor banner" width="99.2%"></a></div>
+    <sub>
+      Thanks to APIMart for sponsoring this project! APIMart is a low-cost API platform for AI image and video generation. GPT-Image-2 starts at $0.0085 per image, or 115+ images per dollar. Nano Banana 2 starts at $0.012 per image, or 80+ images per dollar, with fast generation and long-term stability. One async API covers both image and video: submit a task, get an ID, and fetch results via callback. Batch tens of thousands of images without timeouts, and switch models without changing code. Pay as you go, with no monthly fee — <a href="https://gola.apimart.ai/k-FyFQn7">sign up here</a> to get started.
+    </sub>
+  </td>
+</tr>
+</table>
 
 <table>
 <tr>
 <td width="180" align="center" valign="middle">
-  <a href="https://pateway.ai/?ch=v0m00o"><img src="docs/images/patewayai-logo.png" alt="PatewayAI logo" width="150"></a>
+  <a href="https://gola.apimart.ai/k-FyFQn7"><img src="docs/images/apimart.png" alt="APIMart" width="150"></a>
 </td>
-<td valign="middle"><a href="https://pateway.ai/?ch=v0m00o">PatewayAI</a> is an API relay for experienced AI developers with full support for the Claude and GPT families and leading Chinese models. Every model is sourced from official, high-quality channels, with full model capabilities, genuine responses, and transparent billing records. Economy mode can cost as little as 5% of the standard rate. Sign up through this link for trial credits and earn free credits through occasional promotions. PatewayAI also offers enterprise-grade concurrency, a dedicated admin console, formal contracts and invoices, and up to US$150 in two-way referral rewards.</td>
+<td valign="middle">Thanks to APIMart for sponsoring this project! APIMart is a low-cost API platform for AI image and video generation. GPT-Image-2 starts at $0.0085 per image, or 115+ images per dollar. Nano Banana 2 starts at $0.012 per image, or 80+ images per dollar, with fast generation and long-term stability. One async API covers both image and video: submit a task, get an ID, and fetch results via callback. Batch tens of thousands of images without timeouts, and switch models without changing code. Pay as you go, with no monthly fee — <a href="https://gola.apimart.ai/k-FyFQn7">sign up here</a> to get started.</td>
 </tr>
 <tr>
   <td width="180" align="center" valign="middle">

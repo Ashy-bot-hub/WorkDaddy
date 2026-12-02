@@ -18,22 +18,47 @@ CodeBuddy への対応は、VS Code のエディターのモードではなく�
 
 > ここに掲載をご希望の方は、[contact@workdaddy.dev]() までご連絡ください。
 
-<a href="https://runapi.host/register?aff=FawE"><img src="docs/images/runapi-banner.jpg" alt="RunAPI のスポンサーバナー" width="100%"></a>
+<table align="center">
+<tr>
+  <td width="600">
+    <div align="center"><a href="https://runapi.host/register?aff=FawE"><img src="docs/images/runapi-banner.jpg" alt="RunAPI のスポンサーバナー" width="99.2%"></a></div>
+    <sub>
+      RunAPI は、OpenRouter に代わる高速で安定した API サービスです。1 つの API キーで、OpenAI、Claude、Gemini、DeepSeek、Grok など 150 種類以上の主要モデルを最大 90% 割引で利用できます。Claude Code や OpenClaw などのツールにも対応しています。
+      <br>
+      <strong>WorkDaddy ユーザーは <a href="https://runapi.host/register?aff=FawE">RunAPI</a> の初回チャージが 10% オフになります。</strong>
+    </sub>
+  </td>
+</tr>
+</table>
 
-RunAPI は、OpenRouter に代わる高速で安定した API サービスです。1 つの API キーで、OpenAI、Claude、Gemini、DeepSeek、Grok など 150 種類以上の主要モデルを最大 90% 割引で利用できます。Claude Code や OpenClaw などのツールにも対応しています。
+<table align="center">
+<tr>
+  <td width="600">
+    <div align="center"><a href="https://pateway.ai/?ch=v0m00o"><img src="docs/images/patewayai-banner-cn-4k.png" alt="PatewayAI のスポンサーバナー" width="99.2%"></a></div>
+    <sub>
+      <a href="https://pateway.ai/?ch=v0m00o">PatewayAI</a> は、経験豊富な AI 開発者向けの API 中継サービスです。Claude と GPT の各シリーズに加え、中国の主要モデルにも対応しています。すべてのモデルを高品質な公式チャネルから提供し、性能を落としたり、別のモデルで代用したりすることなく、利用料金の内訳も確認できます。エコノミーモードは通常料金の 5% から利用でき、このリンクから登録すると試用クレジットがもらえます。不定期のキャンペーンでは無料クレジットを獲得できます。企業向けの同時実行、専用の管理画面、正式な契約書や請求書にも対応し、紹介する側とされる側の双方を対象とした最大 150 米ドルの紹介特典を提供しています。
+    </sub>
+  </td>
+</tr>
+</table>
 
-> **WorkDaddy ユーザーは [RunAPI](https://runapi.host/register?aff=FawE) の初回チャージが 10% オフになります。**
-
-<a href="https://pateway.ai/?ch=v0m00o"><img src="docs/images/patewayai-banner-cn-4k.png" alt="PatewayAI のスポンサーバナー" width="100%"></a>
-
-[PatewayAI](https://pateway.ai/?ch=v0m00o) は、経験豊富な AI 開発者向けの API 中継サービスです。Claude と GPT の各シリーズに加え、中国の主要モデルにも対応しています。すべてのモデルを高品質な公式チャネルから提供し、性能を落としたり、別のモデルで代用したりすることなく、利用料金の内訳も確認できます。エコノミーモードは通常料金の 5% から利用でき、このリンクから登録すると試用クレジットがもらえます。不定期のキャンペーンでは無料クレジットを獲得できます。企業向けの同時実行、専用の管理画面、正式な契約書や請求書にも対応し、紹介する側とされる側の双方を対象とした最大 150 米ドルの紹介特典を提供しています。
+<table align="center">
+<tr>
+  <td width="600">
+    <div align="center"><a href="https://gola.apimart.ai/k-FyFQn7"><img src="docs/images/apimart.png" alt="APIMart のスポンサーバナー" width="99.2%"></a></div>
+    <sub>
+      APIMart の本プロジェクトへのご支援に感謝します！APIMart は、AI 画像・動画生成に特化した低価格の API プラットフォームです。GPT-Image-2 は 1 枚あたり 0.0085 米ドルからで、1 米ドルで 115 枚以上を生成できます。Nano Banana 2 は 1 枚あたり 0.012 米ドルからで、1 米ドルで 80 枚以上を生成でき、高速な生成と長期にわたる安定稼働を両立しています。1 つの非同期 API で画像と動画の両方を扱えます。タスクを送信して ID を取得し、コールバックで結果を受け取ります。数万枚の一括生成でもタイムアウトせず、コードを変更せずにモデルを切り替えられます。月額料金なしの従量課金制です。<a href="https://gola.apimart.ai/k-FyFQn7">こちらから登録</a>すれば、すぐに使い始められます。
+    </sub>
+  </td>
+</tr>
+</table>
 
 <table>
 <tr>
 <td width="180" align="center" valign="middle">
-  <a href="https://pateway.ai/?ch=v0m00o"><img src="docs/images/patewayai-logo.png" alt="PatewayAI のロゴ" width="150"></a>
+  <a href="https://gola.apimart.ai/k-FyFQn7"><img src="docs/images/apimart.png" alt="APIMart" width="150"></a>
 </td>
-<td valign="middle"><a href="https://pateway.ai/?ch=v0m00o">PatewayAI</a> は、経験豊富な AI 開発者向けの API 中継サービスです。Claude と GPT の各シリーズに加え、中国の主要モデルにも対応しています。すべてのモデルを高品質な公式チャネルから提供し、性能を落としたり、別のモデルで代用したりすることなく、利用料金の内訳も確認できます。エコノミーモードは通常料金の 5% から利用でき、このリンクから登録すると試用クレジットがもらえます。不定期のキャンペーンでは無料クレジットを獲得できます。企業向けの同時実行、専用の管理画面、正式な契約書や請求書にも対応し、紹介する側とされる側の双方を対象とした最大 150 米ドルの紹介特典を提供しています。</td>
+<td valign="middle">APIMart の本プロジェクトへのご支援に感謝します！APIMart は、AI 画像・動画生成に特化した低価格の API プラットフォームです。GPT-Image-2 は 1 枚あたり 0.0085 米ドルからで、1 米ドルで 115 枚以上を生成できます。Nano Banana 2 は 1 枚あたり 0.012 米ドルからで、1 米ドルで 80 枚以上を生成でき、高速な生成と長期にわたる安定稼働を両立しています。1 つの非同期 API で画像と動画の両方を扱えます。タスクを送信して ID を取得し、コールバックで結果を受け取ります。数万枚の一括生成でもタイムアウトせず、コードを変更せずにモデルを切り替えられます。月額料金なしの従量課金制です。<a href="https://gola.apimart.ai/k-FyFQn7">こちらから登録</a>すれば、すぐに使い始められます。</td>
 </tr>
 <tr>
   <td width="180" align="center" valign="middle">

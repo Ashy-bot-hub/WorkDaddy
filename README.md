@@ -18,22 +18,47 @@ CodeBuddy 支持范围为 **Electron 智能体窗口**，不包含 VS Code 编�
 
 > 想在这里展示你的品牌？[查看赞助与合作方式](https://workdaddy.dev/sponsor/)，或发邮件至 [contact@workdaddy.dev](mailto:contact@workdaddy.dev)。
 
-<a href="https://runapi.host/register?aff=FawE"><img src="docs/images/runapi-banner.jpg" alt="RunAPI 赞助横幅" width="100%"></a>
+<table align="center">
+<tr>
+  <td width="600">
+    <div align="center"><a href="https://runapi.host/register?aff=FawE"><img src="docs/images/runapi-banner.jpg" alt="RunAPI 赞助横幅" width="99.2%"></a></div>
+    <sub>
+      RunAPI 是高效稳定的 API OpenRouter 平替平台，一个 API Key 即可访问 OpenAI、Claude、Gemini、DeepSeek、Grok 等 150+ 主流模型，低至 1 折，极其稳定，可以无缝兼容 Claude Code、OpenClaw 等工具。
+      <br>
+      <strong><a href="https://runapi.host/register?aff=FawE">RunAPI</a> 为 WorkDaddy 用户提供专属福利：首次充值享受 9 折优惠</strong>
+    </sub>
+  </td>
+</tr>
+</table>
 
-RunAPI 是高效稳定的 API OpenRouter 平替平台，一个 API Key 即可访问 OpenAI、Claude、Gemini、DeepSeek、Grok 等 150+ 主流模型，低至 1 折，极其稳定，可以无缝兼容 Claude Code、OpenClaw 等工具。
+<table align="center">
+<tr>
+  <td width="600">
+    <div align="center"><a href="https://pateway.ai/?ch=v0m00o"><img src="docs/images/patewayai-banner-cn-4k.png" alt="PatewayAI 赞助横幅" width="99.2%"></a></div>
+    <sub>
+      <a href="https://pateway.ai/?ch=v0m00o">PatewayAI</a> 是一家面向资深 AI 开发者的 API 中继服务商，完整支持 Claude 与 GPT 系列以及国内主流模型。所有模型均来自官方高质量渠道，绝无稀释、绝无伪造，计费明细透明可查。经济模式低至 0.5 折，通过此链接注册即可获得试用额度，还可参与不定时营销活动领取免费额度。平台同时支持企业级并发、专属管理后台、正式合同与发票，并提供最高 150 美元的双向推荐奖励。
+    </sub>
+  </td>
+</tr>
+</table>
 
-> **[RunAPI](https://runapi.host/register?aff=FawE) 为 WorkDaddy 用户提供专属福利：首次充值享受 9 折优惠**
-
-<a href="https://pateway.ai/?ch=v0m00o"><img src="docs/images/patewayai-banner-cn-4k.png" alt="PatewayAI 赞助横幅" width="100%"></a>
-
-[PatewayAI](https://pateway.ai/?ch=v0m00o) 是一家面向资深 AI 开发者的 API 中继服务商，完整支持 Claude 与 GPT 系列以及国内主流模型。所有模型均来自官方高质量渠道，绝无稀释、绝无伪造，计费明细透明可查。经济模式低至 0.5 折，通过此链接注册即可获得试用额度，还可参与不定时营销活动领取免费额度。平台同时支持企业级并发、专属管理后台、正式合同与发票，并提供最高 150 美元的双向推荐奖励。
+<table align="center">
+<tr>
+  <td width="600">
+    <div align="center"><a href="https://gola.apimart.ai/k-FyFQn7"><img src="docs/images/apimart.png" alt="APIMart 赞助横幅" width="99.2%"></a></div>
+    <sub>
+      感谢 APIMart 赞助了本项目！APIMart 是专注 AI 图片/视频生成的低价 API 平台，GPT-Image-2 低至 $0.0085/张，1 美元可出图 115+ 张。Nano Banana 2 低至 $0.012/张，1 美元可出图 80+ 张，出图快且长期稳定。图片、视频一套异步 API 通吃，提交任务拿 ID、回调取结果，跑批万张不超时、换模型不改代码。按量付费、无月费，通过<a href="https://gola.apimart.ai/k-FyFQn7">此注册链接</a>注册即可开用。
+    </sub>
+  </td>
+</tr>
+</table>
 
 <table>
 <tr>
 <td width="180" align="center" valign="middle">
-  <a href="https://pateway.ai/?ch=v0m00o"><img src="docs/images/patewayai-logo.png" alt="PatewayAI 品牌标志" width="150"></a>
+  <a href="https://gola.apimart.ai/k-FyFQn7"><img src="docs/images/apimart.png" alt="APIMart" width="150"></a>
 </td>
-<td valign="middle"><a href="https://pateway.ai/?ch=v0m00o">PatewayAI</a> 是一家面向资深 AI 开发者的 API 中继服务商，完整支持 Claude 与 GPT 系列以及国内主流模型。所有模型均来自官方高质量渠道，绝无稀释、绝无伪造，计费明细透明可查。经济模式低至 0.5 折，通过此链接注册即可获得试用额度，还可参与不定时营销活动领取免费额度。平台同时支持企业级并发、专属管理后台、正式合同与发票，并提供最高 150 美元的双向推荐奖励。</td>
+<td valign="middle">感谢 APIMart 赞助了本项目！APIMart 是专注 AI 图片/视频生成的低价 API 平台，GPT-Image-2 低至 $0.0085/张，1 美元可出图 115+ 张。Nano Banana 2 低至 $0.012/张，1 美元可出图 80+ 张，出图快且长期稳定。图片、视频一套异步 API 通吃，提交任务拿 ID、回调取结果，跑批万张不超时、换模型不改代码。按量付费、无月费，通过<a href="https://gola.apimart.ai/k-FyFQn7">此注册链接</a>注册即可开用。</td>
 </tr>
 <tr>
   <td width="180" align="center" valign="middle">
