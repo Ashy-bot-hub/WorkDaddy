@@ -21,12 +21,10 @@ CodeBuddy support targets its **Electron agent window**, not the VS Code editor 
 <table align="center" width="100%">
 <tr>
   <td width="100%">
-    <div align="center"><a href="https://runapi.host/register?aff=FawE"><img src="docs/images/runapi-banner.jpg" alt="RunAPI sponsor banner" width="600"></a></div>
-    <sub>
-      RunAPI is a fast, reliable alternative to OpenRouter. One API key gives you access to over 150 popular models, including OpenAI models, Claude, Gemini, DeepSeek, and Grok, with discounts of up to 90%. It works with tools such as Claude Code and OpenClaw.
-      <br>
-      <strong>WorkDaddy users get 10% off their first top-up with <a href="https://runapi.host/register?aff=FawE">RunAPI</a>.</strong>
-    </sub>
+    <div><a href="https://runapi.host/register?aff=FawE"><img src="docs/images/runapi-banner.jpg" alt="RunAPI sponsor banner" width="100%"></a></div>
+    RunAPI is a fast, reliable alternative to OpenRouter. One API key gives you access to over 150 popular models, including OpenAI models, Claude, Gemini, DeepSeek, and Grok, with discounts of up to 90%. It works with tools such as Claude Code and OpenClaw.
+    <br>
+    <strong>WorkDaddy users get 10% off their first top-up with <a href="https://runapi.host/register?aff=FawE">RunAPI</a>.</strong>
   </td>
 </tr>
 </table>
@@ -34,10 +32,8 @@ CodeBuddy support targets its **Electron agent window**, not the VS Code editor 
 <table align="center" width="100%">
 <tr>
   <td width="100%">
-    <div align="center"><a href="https://pateway.ai/?ch=v0m00o"><img src="docs/images/patewayai-banner-cn-4k.png" alt="PatewayAI sponsor banner" width="600"></a></div>
-    <sub>
-      <a href="https://pateway.ai/?ch=v0m00o">PatewayAI</a> is an API relay for experienced AI developers with full support for the Claude and GPT families and leading Chinese models. Every model is sourced from official, high-quality channels, with full model capabilities, genuine responses, and transparent billing records. Economy mode can cost as little as 5% of the standard rate. Sign up through this link for trial credits and earn free credits through occasional promotions. PatewayAI also offers enterprise-grade concurrency, a dedicated admin console, formal contracts and invoices, and up to US$150 in two-way referral rewards.
-    </sub>
+    <div><a href="https://pateway.ai/?ch=v0m00o"><img src="docs/images/patewayai-banner-cn-4k.png" alt="PatewayAI sponsor banner" width="100%"></a></div>
+    <a href="https://pateway.ai/?ch=v0m00o">PatewayAI</a> is an API relay for experienced AI developers with full support for the Claude and GPT families and leading Chinese models. Every model is sourced from official, high-quality channels, with full model capabilities, genuine responses, and transparent billing records. Economy mode can cost as little as 5% of the standard rate. Sign up through this link for trial credits and earn free credits through occasional promotions. PatewayAI also offers enterprise-grade concurrency, a dedicated admin console, formal contracts and invoices, and up to US$150 in two-way referral rewards.
   </td>
 </tr>
 </table>
@@ -45,10 +41,8 @@ CodeBuddy support targets its **Electron agent window**, not the VS Code editor 
 <table align="center" width="100%">
 <tr>
   <td width="100%">
-    <div align="center"><a href="https://gola.apimart.ai/k-FyFQn7"><img src="docs/images/apimart.png" alt="APIMart sponsor banner" width="600"></a></div>
-    <sub>
-      Thanks to APIMart for sponsoring this project! APIMart is a low-cost API platform for AI image and video generation. GPT-Image-2 starts at $0.0085 per image, or 115+ images per dollar. Nano Banana 2 starts at $0.012 per image, or 80+ images per dollar, with fast generation and long-term stability. One async API covers both image and video: submit a task, get an ID, and fetch results via callback. Batch tens of thousands of images without timeouts, and switch models without changing code. Pay as you go, with no monthly fee — <a href="https://gola.apimart.ai/k-FyFQn7">sign up here</a> to get started.
-    </sub>
+    <div><a href="https://gola.apimart.ai/k-FyFQn7"><img src="docs/images/apimart.png" alt="APIMart sponsor banner" width="100%"></a></div>
+    Thanks to APIMart for sponsoring this project! APIMart is a low-cost API platform for AI image and video generation. GPT-Image-2 starts at $0.0085 per image, or 115+ images per dollar. Nano Banana 2 starts at $0.012 per image, or 80+ images per dollar, with fast generation and long-term stability. One async API covers both image and video: submit a task, get an ID, and fetch results via callback. Batch tens of thousands of images without timeouts, and switch models without changing code. Pay as you go, with no monthly fee — <a href="https://gola.apimart.ai/k-FyFQn7">sign up here</a> to get started.
   </td>
 </tr>
 </table>
@@ -58,52 +52,44 @@ CodeBuddy support targets its **Electron agent window**, not the VS Code editor 
 <td width="180" align="center" valign="middle">
   <a href="https://gola.apimart.ai/k-FyFQn7"><img src="docs/images/apimart.png" alt="APIMart" width="150"></a>
 </td>
-<td valign="middle">
-  <sub>
-    Thanks to APIMart for sponsoring this project! APIMart is a low-cost API platform for AI image and video generation. GPT-Image-2 starts at $0.0085 per image, or 115+ images per dollar. Nano Banana 2 starts at $0.012 per image, or 80+ images per dollar, with fast generation and long-term stability. One async API covers both image and video: submit a task, get an ID, and fetch results via callback. Batch tens of thousands of images without timeouts, and switch models without changing code. Pay as you go, with no monthly fee — <a href="https://gola.apimart.ai/k-FyFQn7">sign up here</a> to get started.
-  </sub>
+<td valign="top">
+  Thanks to APIMart for sponsoring this project! APIMart is a low-cost API platform for AI image and video generation. GPT-Image-2 starts at $0.0085 per image, or 115+ images per dollar. Nano Banana 2 starts at $0.012 per image, or 80+ images per dollar, with fast generation and long-term stability. One async API covers both image and video: submit a task, get an ID, and fetch results via callback. Batch tens of thousands of images without timeouts, and switch models without changing code. Pay as you go, with no monthly fee — <a href="https://gola.apimart.ai/k-FyFQn7">sign up here</a> to get started.
 </td>
 </tr>
 <tr>
   <td width="180" align="center" valign="middle">
     <a href="https://apixo.ai/mcp?utm_source=github&amp;utm_medium=sponsorship&amp;utm_campaign=workdaddy&amp;utm_content=logo"><img src="docs/images/apixo-workdaddy-en.png" alt="APIXO AI · Generate images and video in WorkBuddy" width="150"></a>
   </td>
-  <td valign="middle">
-    <sub>
-      <strong><a href="https://apixo.ai/?utm_source=github&amp;utm_medium=sponsorship&amp;utm_campaign=workdaddy&amp;utm_content=brand_mention">APIXO AI</a> — An AI video maker for project demos and release announcements</strong>
-      <br>
-      When you write release notes in WorkBuddy, you can use the same conversation to make the visuals. Connect APIXO AI through MCP and describe the cover image you want for your README, or start with an image you already have and turn it into a short clip for the announcement.
-      <br>
-      For a dark theme release, try asking, “I want a slow camera push toward a monitor on a dimly lit desk. Which video model would you use, and what would the clip cost?” Once the shot and estimate look right, ask WorkBuddy to generate it.
-      <br>
-      <a href="https://apixo.ai/mcp?utm_source=github&amp;utm_medium=sponsorship&amp;utm_campaign=workdaddy&amp;utm_content=mcp_page">Set up MCP in WorkBuddy →</a>
-    </sub>
+  <td valign="top">
+    <strong><a href="https://apixo.ai/?utm_source=github&amp;utm_medium=sponsorship&amp;utm_campaign=workdaddy&amp;utm_content=brand_mention">APIXO AI</a> — An AI video maker for project demos and release announcements</strong>
+    <br>
+    When you write release notes in WorkBuddy, you can use the same conversation to make the visuals. Connect APIXO AI through MCP and describe the cover image you want for your README, or start with an image you already have and turn it into a short clip for the announcement.
+    <br>
+    For a dark theme release, try asking, “I want a slow camera push toward a monitor on a dimly lit desk. Which video model would you use, and what would the clip cost?” Once the shot and estimate look right, ask WorkBuddy to generate it.
+    <br>
+    <a href="https://apixo.ai/mcp?utm_source=github&amp;utm_medium=sponsorship&amp;utm_campaign=workdaddy&amp;utm_content=mcp_page">Set up MCP in WorkBuddy →</a>
   </td>
 </tr>
 <tr>
 <td width="180" align="center" valign="middle">
   <a href="https://dzhsmartai.com/register?promo=WORKDADDY"><img src="docs/images/ccccccapi.png" alt="ccccccAPI sponsor graphic" width="150"></a>
 </td>
-<td valign="middle">
-  <sub>
-    <strong>ccccccAPI — Affordable tokens and one API for leading models</strong>
-    <br>
-    ccccccAPI is an AI API gateway for developers and businesses with bulk pricing and access to leading models including DeepSeek, Zhipu AI, ChatGPT, Claude, Kimi, Grok, and Gemini. Update a single <code>base_url</code> line to switch between models through one OpenAI-compatible API. One account, API key, and balance cover the supported models.
-    <br>
-    Our goal is to make affordable tokens accessible to more people.
-    <br>
-    🎁 <a href="https://dzhsmartai.com/register?promo=WORKDADDY">Get US$1 in credit when you sign up through this link</a>
-  </sub>
+<td valign="top">
+  <strong>ccccccAPI — Affordable tokens and one API for leading models</strong>
+  <br>
+  ccccccAPI is an AI API gateway for developers and businesses with bulk pricing and access to leading models including DeepSeek, Zhipu AI, ChatGPT, Claude, Kimi, Grok, and Gemini. Update a single <code>base_url</code> line to switch between models through one OpenAI-compatible API. One account, API key, and balance cover the supported models.
+  <br>
+  Our goal is to make affordable tokens accessible to more people.
+  <br>
+  🎁 <a href="https://dzhsmartai.com/register?promo=WORKDADDY">Get US$1 in credit when you sign up through this link</a>
 </td>
 </tr>
 <tr>
 <td width="180" align="center" valign="middle">
   <a href="https://nagora.ai/"><img src="docs/images/nagora.png" alt="Nagora" width="150"></a>
 </td>
-<td valign="middle">
-  <sub>
-    <a href="https://nagora.ai/">Nagora</a> is a multi-model AI API gateway built for developers and teams. With a single account and API key, you can access more than 26 leading text and image models through one unified interface. It is compatible with OpenAI, Anthropic, and Gemini protocols and integrates seamlessly with development tools such as Claude Code, Codex, and Gemini CLI. The platform provides intelligent routing, automatic failover, transparent pricing, and consolidated billing, along with budget management, rate limiting, and concurrency controls. This makes AI usage more reliable and manageable across individual development, team collaboration, and production environments. No changes to your existing application are required. Simply replace the Base URL and API key to complete the integration in as little as one minute.
-  </sub>
+<td valign="top">
+  <a href="https://nagora.ai/">Nagora</a> is a multi-model AI API gateway built for developers and teams. With a single account and API key, you can access more than 26 leading text and image models through one unified interface. It is compatible with OpenAI, Anthropic, and Gemini protocols and integrates seamlessly with development tools such as Claude Code, Codex, and Gemini CLI. The platform provides intelligent routing, automatic failover, transparent pricing, and consolidated billing, along with budget management, rate limiting, and concurrency controls. This makes AI usage more reliable and manageable across individual development, team collaboration, and production environments. No changes to your existing application are required. Simply replace the Base URL and API key to complete the integration in as little as one minute.
 </td>
 </tr>
 </table>

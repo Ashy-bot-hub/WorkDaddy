@@ -21,12 +21,10 @@ CodeBuddy への対応は、VS Code のエディターのモードではなく�
 <table align="center" width="100%">
 <tr>
   <td width="100%">
-    <div align="center"><a href="https://runapi.host/register?aff=FawE"><img src="docs/images/runapi-banner.jpg" alt="RunAPI のスポンサーバナー" width="600"></a></div>
-    <sub>
-      RunAPI は、OpenRouter に代わる高速で安定した API サービスです。1 つの API キーで、OpenAI、Claude、Gemini、DeepSeek、Grok など 150 種類以上の主要モデルを最大 90% 割引で利用できます。Claude Code や OpenClaw などのツールにも対応しています。
-      <br>
-      <strong>WorkDaddy ユーザーは <a href="https://runapi.host/register?aff=FawE">RunAPI</a> の初回チャージが 10% オフになります。</strong>
-    </sub>
+    <div><a href="https://runapi.host/register?aff=FawE"><img src="docs/images/runapi-banner.jpg" alt="RunAPI のスポンサーバナー" width="100%"></a></div>
+    RunAPI は、OpenRouter に代わる高速で安定した API サービスです。1 つの API キーで、OpenAI、Claude、Gemini、DeepSeek、Grok など 150 種類以上の主要モデルを最大 90% 割引で利用できます。Claude Code や OpenClaw などのツールにも対応しています。
+    <br>
+    <strong>WorkDaddy ユーザーは <a href="https://runapi.host/register?aff=FawE">RunAPI</a> の初回チャージが 10% オフになります。</strong>
   </td>
 </tr>
 </table>
@@ -34,10 +32,8 @@ CodeBuddy への対応は、VS Code のエディターのモードではなく�
 <table align="center" width="100%">
 <tr>
   <td width="100%">
-    <div align="center"><a href="https://pateway.ai/?ch=v0m00o"><img src="docs/images/patewayai-banner-cn-4k.png" alt="PatewayAI のスポンサーバナー" width="600"></a></div>
-    <sub>
-      <a href="https://pateway.ai/?ch=v0m00o">PatewayAI</a> は、経験豊富な AI 開発者向けの API 中継サービスです。Claude と GPT の各シリーズに加え、中国の主要モデルにも対応しています。すべてのモデルを高品質な公式チャネルから提供し、性能を落としたり、別のモデルで代用したりすることなく、利用料金の内訳も確認できます。エコノミーモードは通常料金の 5% から利用でき、このリンクから登録すると試用クレジットがもらえます。不定期のキャンペーンでは無料クレジットを獲得できます。企業向けの同時実行、専用の管理画面、正式な契約書や請求書にも対応し、紹介する側とされる側の双方を対象とした最大 150 米ドルの紹介特典を提供しています。
-    </sub>
+    <div><a href="https://pateway.ai/?ch=v0m00o"><img src="docs/images/patewayai-banner-cn-4k.png" alt="PatewayAI のスポンサーバナー" width="100%"></a></div>
+    <a href="https://pateway.ai/?ch=v0m00o">PatewayAI</a> は、経験豊富な AI 開発者向けの API 中継サービスです。Claude と GPT の各シリーズに加え、中国の主要モデルにも対応しています。すべてのモデルを高品質な公式チャネルから提供し、性能を落としたり、別のモデルで代用したりすることなく、利用料金の内訳も確認できます。エコノミーモードは通常料金の 5% から利用でき、このリンクから登録すると試用クレジットがもらえます。不定期のキャンペーンでは無料クレジットを獲得できます。企業向けの同時実行、専用の管理画面、正式な契約書や請求書にも対応し、紹介する側とされる側の双方を対象とした最大 150 米ドルの紹介特典を提供しています。
   </td>
 </tr>
 </table>
@@ -45,10 +41,8 @@ CodeBuddy への対応は、VS Code のエディターのモードではなく�
 <table align="center" width="100%">
 <tr>
   <td width="100%">
-    <div align="center"><a href="https://gola.apimart.ai/k-FyFQn7"><img src="docs/images/apimart.png" alt="APIMart のスポンサーバナー" width="600"></a></div>
-    <sub>
-      APIMart の本プロジェクトへのご支援に感謝します！APIMart は、AI 画像・動画生成に特化した低価格の API プラットフォームです。GPT-Image-2 は 1 枚あたり 0.0085 米ドルからで、1 米ドルで 115 枚以上を生成できます。Nano Banana 2 は 1 枚あたり 0.012 米ドルからで、1 米ドルで 80 枚以上を生成でき、高速な生成と長期にわたる安定稼働を両立しています。1 つの非同期 API で画像と動画の両方を扱えます。タスクを送信して ID を取得し、コールバックで結果を受け取ります。数万枚の一括生成でもタイムアウトせず、コードを変更せずにモデルを切り替えられます。月額料金なしの従量課金制です。 <a href="https://gola.apimart.ai/k-FyFQn7">こちらから登録</a> すれば、すぐに使い始められます。
-    </sub>
+    <div><a href="https://gola.apimart.ai/k-FyFQn7"><img src="docs/images/apimart.png" alt="APIMart のスポンサーバナー" width="100%"></a></div>
+    APIMart の本プロジェクトへのご支援に感謝します！APIMart は、AI 画像・動画生成に特化した低価格の API プラットフォームです。GPT-Image-2 は 1 枚あたり 0.0085 米ドルからで、1 米ドルで 115 枚以上を生成できます。Nano Banana 2 は 1 枚あたり 0.012 米ドルからで、1 米ドルで 80 枚以上を生成でき、高速な生成と長期にわたる安定稼働を両立しています。1 つの非同期 API で画像と動画の両方を扱えます。タスクを送信して ID を取得し、コールバックで結果を受け取ります。数万枚の一括生成でもタイムアウトせず、コードを変更せずにモデルを切り替えられます。月額料金なしの従量課金制です。 <a href="https://gola.apimart.ai/k-FyFQn7">こちらから登録</a> すれば、すぐに使い始められます。
   </td>
 </tr>
 </table>
@@ -58,52 +52,44 @@ CodeBuddy への対応は、VS Code のエディターのモードではなく�
 <td width="180" align="center" valign="middle">
   <a href="https://gola.apimart.ai/k-FyFQn7"><img src="docs/images/apimart.png" alt="APIMart" width="150"></a>
 </td>
-<td valign="middle">
-  <sub>
-    APIMart の本プロジェクトへのご支援に感謝します！APIMart は、AI 画像・動画生成に特化した低価格の API プラットフォームです。GPT-Image-2 は 1 枚あたり 0.0085 米ドルからで、1 米ドルで 115 枚以上を生成できます。Nano Banana 2 は 1 枚あたり 0.012 米ドルからで、1 米ドルで 80 枚以上を生成でき、高速な生成と長期にわたる安定稼働を両立しています。1 つの非同期 API で画像と動画の両方を扱えます。タスクを送信して ID を取得し、コールバックで結果を受け取ります。数万枚の一括生成でもタイムアウトせず、コードを変更せずにモデルを切り替えられます。月額料金なしの従量課金制です。 <a href="https://gola.apimart.ai/k-FyFQn7">こちらから登録</a> すれば、すぐに使い始められます。
-  </sub>
+<td valign="top">
+  APIMart の本プロジェクトへのご支援に感謝します！APIMart は、AI 画像・動画生成に特化した低価格の API プラットフォームです。GPT-Image-2 は 1 枚あたり 0.0085 米ドルからで、1 米ドルで 115 枚以上を生成できます。Nano Banana 2 は 1 枚あたり 0.012 米ドルからで、1 米ドルで 80 枚以上を生成でき、高速な生成と長期にわたる安定稼働を両立しています。1 つの非同期 API で画像と動画の両方を扱えます。タスクを送信して ID を取得し、コールバックで結果を受け取ります。数万枚の一括生成でもタイムアウトせず、コードを変更せずにモデルを切り替えられます。月額料金なしの従量課金制です。 <a href="https://gola.apimart.ai/k-FyFQn7">こちらから登録</a> すれば、すぐに使い始められます。
 </td>
 </tr>
 <tr>
   <td width="180" align="center" valign="middle">
     <a href="https://apixo.ai/ja/mcp?utm_source=github&amp;utm_medium=sponsorship&amp;utm_campaign=workdaddy&amp;utm_content=logo"><img src="docs/images/apixo-workdaddy-ja.png" alt="APIXO AI · WorkBuddy で画像・動画を生成" width="150"></a>
   </td>
-  <td valign="middle">
-    <sub>
-      <strong><a href="https://apixo.ai/ja?utm_source=github&amp;utm_medium=sponsorship&amp;utm_campaign=workdaddy&amp;utm_content=brand_mention">APIXO AI</a>｜画像や動画をまとめて作れる AI 制作プラットフォーム</strong>
-      <br>
-      新機能のリリースノートを WorkBuddy で書いたら、その会話の中で告知用の素材も作れます。MCP 経由で APIXO AI に接続し、欲しい絵を言葉で伝えると、README のカバー画像を生成できます。手元の画像に動きをつけて、告知用の短い動画にすることもできます。
-      <br>
-      例えばダークテーマの紹介なら、「デスクのモニターにカメラがゆっくり近づく動画を作りたい。どのモデルが向いていて、費用はどのくらい？」と聞いてみてください。画づくりと予算を決めてから、WorkBuddy に生成を頼めます。
-      <br>
-      <a href="https://apixo.ai/ja/mcp?utm_source=github&amp;utm_medium=sponsorship&amp;utm_campaign=workdaddy&amp;utm_content=mcp_page">WorkBuddy での MCP 設定手順を見る →</a>
-    </sub>
+  <td valign="top">
+    <strong><a href="https://apixo.ai/ja?utm_source=github&amp;utm_medium=sponsorship&amp;utm_campaign=workdaddy&amp;utm_content=brand_mention">APIXO AI</a>｜画像や動画をまとめて作れる AI 制作プラットフォーム</strong>
+    <br>
+    新機能のリリースノートを WorkBuddy で書いたら、その会話の中で告知用の素材も作れます。MCP 経由で APIXO AI に接続し、欲しい絵を言葉で伝えると、README のカバー画像を生成できます。手元の画像に動きをつけて、告知用の短い動画にすることもできます。
+    <br>
+    例えばダークテーマの紹介なら、「デスクのモニターにカメラがゆっくり近づく動画を作りたい。どのモデルが向いていて、費用はどのくらい？」と聞いてみてください。画づくりと予算を決めてから、WorkBuddy に生成を頼めます。
+    <br>
+    <a href="https://apixo.ai/ja/mcp?utm_source=github&amp;utm_medium=sponsorship&amp;utm_campaign=workdaddy&amp;utm_content=mcp_page">WorkBuddy での MCP 設定手順を見る →</a>
   </td>
 </tr>
 <tr>
 <td width="180" align="center" valign="middle">
   <a href="https://dzhsmartai.com/register?promo=WORKDADDY"><img src="docs/images/ccccccapi.png" alt="ccccccAPI のスポンサー画像" width="150"></a>
 </td>
-<td valign="middle">
-  <sub>
-    <strong>ccccccAPI｜お手頃なトークン料金で主要な AI モデルに一括アクセス</strong>
-    <br>
-    ccccccAPI は、開発者や企業向けに割安な料金を提供する AI API ゲートウェイです。DeepSeek、智譜 AI、ChatGPT、Claude、Kimi、Grok、Gemini などの主要モデルに対応しています。 <code>base_url</code> を 1 行変更するだけで、OpenAI 互換の API を通じてモデルを切り替えられます。対応モデルは 1 つのアカウント、API キー、残高で利用できます。
-    <br>
-    より多くの人がお手頃な価格でトークンを使えるようにすることが、私たちの目標です。
-    <br>
-    🎁 <a href="https://dzhsmartai.com/register?promo=WORKDADDY">このリンクから登録すると、1 米ドル分のクレジットがもらえます</a>
-  </sub>
+<td valign="top">
+  <strong>ccccccAPI｜お手頃なトークン料金で主要な AI モデルに一括アクセス</strong>
+  <br>
+  ccccccAPI は、開発者や企業向けに割安な料金を提供する AI API ゲートウェイです。DeepSeek、智譜 AI、ChatGPT、Claude、Kimi、Grok、Gemini などの主要モデルに対応しています。 <code>base_url</code> を 1 行変更するだけで、OpenAI 互換の API を通じてモデルを切り替えられます。対応モデルは 1 つのアカウント、API キー、残高で利用できます。
+  <br>
+  より多くの人がお手頃な価格でトークンを使えるようにすることが、私たちの目標です。
+  <br>
+  🎁 <a href="https://dzhsmartai.com/register?promo=WORKDADDY">このリンクから登録すると、1 米ドル分のクレジットがもらえます</a>
 </td>
 </tr>
 <tr>
 <td width="180" align="center" valign="middle">
   <a href="https://nagora.ai/"><img src="docs/images/nagora.png" alt="Nagora" width="150"></a>
 </td>
-<td valign="middle">
-  <sub>
-    <a href="https://nagora.ai/">Nagora</a> は、開発者やチーム向けに設計されたマルチモデル AI API ゲートウェイです。1 つのアカウントと 1 つの API キーだけで、26 種類以上の主要なテキストモデルおよび画像モデルを一元的に利用できます。OpenAI、Anthropic、Gemini の各プロトコルに対応し、Claude Code、Codex、Gemini CLI などの開発ツールにもシームレスに接続できます。 プラットフォームには、インテリジェントルーティング、自動フェイルオーバー、透明性の高い料金体系、請求の一元管理に加え、予算管理、レート制限、同時実行数の制御機能が備わっています。これにより、個人開発、チームでの共同作業、本番環境における AI API の利用を、より安定的かつ柔軟に管理できます。 既存のアプリケーションを改修する必要はありません。Base URL と API キーを置き換えるだけで、最短 1 分で導入を完了できます。
-  </sub>
+<td valign="top">
+  <a href="https://nagora.ai/">Nagora</a> は、開発者やチーム向けに設計されたマルチモデル AI API ゲートウェイです。1 つのアカウントと 1 つの API キーだけで、26 種類以上の主要なテキストモデルおよび画像モデルを一元的に利用できます。OpenAI、Anthropic、Gemini の各プロトコルに対応し、Claude Code、Codex、Gemini CLI などの開発ツールにもシームレスに接続できます。 プラットフォームには、インテリジェントルーティング、自動フェイルオーバー、透明性の高い料金体系、請求の一元管理に加え、予算管理、レート制限、同時実行数の制御機能が備わっています。これにより、個人開発、チームでの共同作業、本番環境における AI API の利用を、より安定的かつ柔軟に管理できます。 既存のアプリケーションを改修する必要はありません。Base URL と API キーを置き換えるだけで、最短 1 分で導入を完了できます。
 </td>
 </tr>
 </table>
