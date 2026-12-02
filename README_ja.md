@@ -18,6 +18,16 @@ CodeBuddy への対応は、VS Code のエディターのモードではなく�
 
 > ここに掲載をご希望の方は、[contact@workdaddy.dev]() までご連絡ください。
 
+<a href="https://runapi.host/register?aff=FawE"><img src="docs/images/runapi-banner.jpg" alt="RunAPI のスポンサーバナー" width="100%"></a>
+
+RunAPI は、OpenRouter に代わる高速で安定した API サービスです。1 つの API キーで、OpenAI、Claude、Gemini、DeepSeek、Grok など 150 種類以上の主要モデルを最大 90% 割引で利用できます。Claude Code や OpenClaw などのツールにも対応しています。
+
+> **WorkDaddy ユーザーは [RunAPI](https://runapi.host/register?aff=FawE) の初回チャージが 10% オフになります。**
+
+<a href="https://pateway.ai/?ch=v0m00o"><img src="docs/images/patewayai-banner-cn-4k.png" alt="PatewayAI のスポンサーバナー" width="100%"></a>
+
+[PatewayAI](https://pateway.ai/?ch=v0m00o) は、経験豊富な AI 開発者向けの API 中継サービスです。Claude と GPT の各シリーズに加え、中国の主要モデルにも対応しています。すべてのモデルを高品質な公式チャネルから提供し、性能を落としたり、別のモデルで代用したりすることなく、利用料金の内訳も確認できます。エコノミーモードは通常料金の 5% から利用でき、このリンクから登録すると試用クレジットがもらえます。不定期のキャンペーンでは無料クレジットを獲得できます。企業向けの同時実行、専用の管理画面、正式な契約書や請求書にも対応し、紹介する側とされる側の双方を対象とした最大 150 米ドルの紹介特典を提供しています。
+
 <table>
 <tr>
 <td width="180" align="center" valign="middle">
