@@ -24,16 +24,27 @@ RunAPI 是高效稳定的 API OpenRouter 平替平台，一个 API Key 即可访
 
 > **[RunAPI](https://runapi.host/register?aff=FawE) 为 WorkDaddy 用户提供专属福利：首次充值享受 9 折优惠**
 
+<a href="https://pateway.ai/?ch=v0m00o"><img src="docs/images/patewayai-banner-cn-4k.png" alt="PatewayAI 赞助横幅" width="100%"></a>
+
+[PatewayAI](https://pateway.ai/?ch=v0m00o) 是一家面向资深 AI 开发者的 API 中继服务商，完整支持 Claude 与 GPT 系列以及国内主流模型。所有模型均来自官方高质量渠道，绝无稀释、绝无伪造，计费明细透明可查。经济模式低至 0.5 折，通过此链接注册即可获得试用额度，还可参与不定时营销活动领取免费额度。平台同时支持企业级并发、专属管理后台、正式合同与发票，并提供最高 150 美元的双向推荐奖励。
+
 <table>
 <tr>
 <td width="180" align="center" valign="middle">
-  <a href="https://apixo.ai/zh/mcp?utm_source=github&amp;utm_medium=sponsorship&amp;utm_campaign=workdaddy&amp;utm_content=logo"><img src="docs/images/apixo-card-mcp-zh.png" alt="APIXO AI：MCP 协议原生接入" width="150"></a>
+  <a href="https://pateway.ai/?ch=v0m00o"><img src="docs/images/patewayai-logo.png" alt="PatewayAI 品牌标志" width="150"></a>
 </td>
-<td valign="middle">
-  <p><strong><a href="https://apixo.ai/zh?utm_source=github&amp;utm_medium=sponsorship&amp;utm_campaign=workdaddy&amp;utm_content=brand_mention">APIXO AI</a>：一站式 AI 视频制作与多模态创作平台</strong></p>
-  <p>通过 MCP，让 WorkBuddy 帮你生成图片、制作视频，把创意变成可用素材。</p>
-  <p><a href="https://apixo.ai/zh/mcp?utm_source=github&amp;utm_medium=sponsorship&amp;utm_campaign=workdaddy&amp;utm_content=mcp_page">查看 MCP 接入方式 →</a></p>
-</td>
+<td valign="middle"><a href="https://pateway.ai/?ch=v0m00o">PatewayAI</a> 是一家面向资深 AI 开发者的 API 中继服务商，完整支持 Claude 与 GPT 系列以及国内主流模型。所有模型均来自官方高质量渠道，绝无稀释、绝无伪造，计费明细透明可查。经济模式低至 0.5 折，通过此链接注册即可获得试用额度，还可参与不定时营销活动领取免费额度。平台同时支持企业级并发、专属管理后台、正式合同与发票，并提供最高 150 美元的双向推荐奖励。</td>
+</tr>
+<tr>
+  <td width="180" align="center" valign="middle">
+    <a href="https://apixo.ai/zh/mcp?utm_source=github&amp;utm_medium=sponsorship&amp;utm_campaign=workdaddy&amp;utm_content=logo"><img src="docs/images/apixo-workdaddy-zh.png" alt="APIXO AI · 在 WorkBuddy 中生成图片与视频" width="150"></a>
+  </td>
+  <td valign="middle">
+    <p><strong><a href="https://apixo.ai/zh?utm_source=github&amp;utm_medium=sponsorship&amp;utm_campaign=workdaddy&amp;utm_content=brand_mention">APIXO AI</a>：一站式 AI 视频制作与多模态创作平台</strong></p>
+    <p>准备发布新功能时，可以把原本用来写更新说明的 WorkBuddy 对话接着用来做配图。通过 MCP 接入 APIXO AI，描述你想要的画面，就能为 README 生成封面；也可以选一张已有的图，让画面动起来，做成发布帖里的短片。</p>
+    <p>比如要演示深色主题，可以先问：“我想做一段桌面场景短片，镜头慢慢推向桌上的显示器。适合用哪个模型，预计要花多少钱？”确定画面和预算后，再让 WorkBuddy 开始生成。</p>
+    <p><a href="https://apixo.ai/zh/mcp?utm_source=github&amp;utm_medium=sponsorship&amp;utm_campaign=workdaddy&amp;utm_content=mcp_page">查看 WorkBuddy 的 MCP 配置步骤 →</a></p>
+  </td>
 </tr>
 <tr>
 <td width="180" align="center" valign="middle">

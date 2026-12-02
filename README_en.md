@@ -21,13 +21,20 @@ CodeBuddy support targets its **Electron agent window**, not the VS Code editor 
 <table>
 <tr>
 <td width="180" align="center" valign="middle">
-  <a href="https://apixo.ai/zh/mcp?utm_source=github&amp;utm_medium=sponsorship&amp;utm_campaign=workdaddy&amp;utm_content=logo"><img src="docs/images/apixo-card-mcp-zh.png" alt="APIXO AI native MCP integration" width="150"></a>
+  <a href="https://pateway.ai/?ch=v0m00o"><img src="docs/images/patewayai-logo.png" alt="PatewayAI logo" width="150"></a>
 </td>
-<td valign="middle">
-  <p><strong><a href="https://apixo.ai/zh?utm_source=github&amp;utm_medium=sponsorship&amp;utm_campaign=workdaddy&amp;utm_content=brand_mention">APIXO AI</a> — All-in-one platform for AI video and multimodal content creation</strong></p>
-  <p>With MCP, WorkBuddy can generate images and create videos, turning your ideas into assets you can use.</p>
-  <p><a href="https://apixo.ai/zh/mcp?utm_source=github&amp;utm_medium=sponsorship&amp;utm_campaign=workdaddy&amp;utm_content=mcp_page">See how to connect via MCP →</a></p>
-</td>
+<td valign="middle"><a href="https://pateway.ai/?ch=v0m00o">PatewayAI</a> is an API relay for experienced AI developers with full support for the Claude and GPT families and leading Chinese models. Every model is sourced from official, high-quality channels, with full model capabilities, genuine responses, and transparent billing records. Economy mode can cost as little as 5% of the standard rate. Sign up through this link for trial credits and earn free credits through occasional promotions. PatewayAI also offers enterprise-grade concurrency, a dedicated admin console, formal contracts and invoices, and up to US$150 in two-way referral rewards.</td>
+</tr>
+<tr>
+  <td width="180" align="center" valign="middle">
+    <a href="https://apixo.ai/mcp?utm_source=github&amp;utm_medium=sponsorship&amp;utm_campaign=workdaddy&amp;utm_content=logo"><img src="docs/images/apixo-workdaddy-en.png" alt="APIXO AI · Generate images and video in WorkBuddy" width="150"></a>
+  </td>
+  <td valign="middle">
+    <p><strong><a href="https://apixo.ai/?utm_source=github&amp;utm_medium=sponsorship&amp;utm_campaign=workdaddy&amp;utm_content=brand_mention">APIXO AI</a> — An AI video maker for project demos and release announcements</strong></p>
+    <p>When you write release notes in WorkBuddy, you can use the same conversation to make the visuals. Connect APIXO AI through MCP and describe the cover image you want for your README, or start with an image you already have and turn it into a short clip for the announcement.</p>
+    <p>For a dark theme release, try asking, “I want a slow camera push toward a monitor on a dimly lit desk. Which video model would you use, and what would the clip cost?” Once the shot and estimate look right, ask WorkBuddy to generate it.</p>
+    <p><a href="https://apixo.ai/mcp?utm_source=github&amp;utm_medium=sponsorship&amp;utm_campaign=workdaddy&amp;utm_content=mcp_page">Set up MCP in WorkBuddy →</a></p>
+  </td>
 </tr>
 <tr>
 <td width="180" align="center" valign="middle">

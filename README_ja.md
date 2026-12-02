@@ -21,13 +21,20 @@ CodeBuddy への対応は、VS Code のエディターのモードではなく�
 <table>
 <tr>
 <td width="180" align="center" valign="middle">
-  <a href="https://apixo.ai/zh/mcp?utm_source=github&amp;utm_medium=sponsorship&amp;utm_campaign=workdaddy&amp;utm_content=logo"><img src="docs/images/apixo-card-mcp-zh.png" alt="APIXO AI のネイティブ MCP 接続" width="150"></a>
+  <a href="https://pateway.ai/?ch=v0m00o"><img src="docs/images/patewayai-logo.png" alt="PatewayAI のロゴ" width="150"></a>
 </td>
-<td valign="middle">
-  <p><strong><a href="https://apixo.ai/zh?utm_source=github&amp;utm_medium=sponsorship&amp;utm_campaign=workdaddy&amp;utm_content=brand_mention">APIXO AI</a>｜AI 動画制作とマルチモーダルコンテンツ制作のためのオールインワンプラットフォーム</strong></p>
-  <p>MCP を使って WorkBuddy で画像や動画を生成し、アイデアをそのまま使える素材にできます。</p>
-  <p><a href="https://apixo.ai/zh/mcp?utm_source=github&amp;utm_medium=sponsorship&amp;utm_campaign=workdaddy&amp;utm_content=mcp_page">MCP の接続方法を見る →</a></p>
-</td>
+<td valign="middle"><a href="https://pateway.ai/?ch=v0m00o">PatewayAI</a> は、経験豊富な AI 開発者向けの API 中継サービスです。Claude と GPT の各シリーズに加え、中国の主要モデルにも対応しています。すべてのモデルを高品質な公式チャネルから提供し、性能を落としたり、別のモデルで代用したりすることなく、利用料金の内訳も確認できます。エコノミーモードは通常料金の 5% から利用でき、このリンクから登録すると試用クレジットがもらえます。不定期のキャンペーンでは無料クレジットを獲得できます。企業向けの同時実行、専用の管理画面、正式な契約書や請求書にも対応し、紹介する側とされる側の双方を対象とした最大 150 米ドルの紹介特典を提供しています。</td>
+</tr>
+<tr>
+  <td width="180" align="center" valign="middle">
+    <a href="https://apixo.ai/ja/mcp?utm_source=github&amp;utm_medium=sponsorship&amp;utm_campaign=workdaddy&amp;utm_content=logo"><img src="docs/images/apixo-workdaddy-ja.png" alt="APIXO AI · WorkBuddy で画像・動画を生成" width="150"></a>
+  </td>
+  <td valign="middle">
+    <p><strong><a href="https://apixo.ai/ja?utm_source=github&amp;utm_medium=sponsorship&amp;utm_campaign=workdaddy&amp;utm_content=brand_mention">APIXO AI</a>｜画像や動画をまとめて作れる AI 制作プラットフォーム</strong></p>
+    <p>新機能のリリースノートを WorkBuddy で書いたら、その会話の中で告知用の素材も作れます。MCP 経由で APIXO AI に接続し、欲しい絵を言葉で伝えると、README のカバー画像を生成できます。手元の画像に動きをつけて、告知用の短い動画にすることもできます。</p>
+    <p>例えばダークテーマの紹介なら、「デスクのモニターにカメラがゆっくり近づく動画を作りたい。どのモデルが向いていて、費用はどのくらい？」と聞いてみてください。画づくりと予算を決めてから、WorkBuddy に生成を頼めます。</p>
+    <p><a href="https://apixo.ai/ja/mcp?utm_source=github&amp;utm_medium=sponsorship&amp;utm_campaign=workdaddy&amp;utm_content=mcp_page">WorkBuddy での MCP 設定手順を見る →</a></p>
+  </td>
 </tr>
 <tr>
 <td width="180" align="center" valign="middle">
