@@ -18,10 +18,10 @@ CodeBuddy 支持范围为 **Electron 智能体窗口**，不包含 VS Code 编�
 
 > 想在这里展示你的品牌？[查看赞助与合作方式](https://workdaddy.dev/sponsor/)，或发邮件至 [contact@workdaddy.dev](mailto:contact@workdaddy.dev)。
 
-<table align="center">
+<table align="center" width="100%">
 <tr>
-  <td width="600">
-    <div align="center"><a href="https://runapi.host/register?aff=FawE"><img src="docs/images/runapi-banner.jpg" alt="RunAPI 赞助横幅" width="99.2%"></a></div>
+  <td width="100%">
+    <div align="center"><a href="https://runapi.host/register?aff=FawE"><img src="docs/images/runapi-banner.jpg" alt="RunAPI 赞助横幅" width="600"></a></div>
     <sub>
       RunAPI 是高效稳定的 API OpenRouter 平替平台，一个 API Key 即可访问 OpenAI、Claude、Gemini、DeepSeek、Grok 等 150+ 主流模型，低至 1 折，极其稳定，可以无缝兼容 Claude Code、OpenClaw 等工具。
       <br>
@@ -31,10 +31,10 @@ CodeBuddy 支持范围为 **Electron 智能体窗口**，不包含 VS Code 编�
 </tr>
 </table>
 
-<table align="center">
+<table align="center" width="100%">
 <tr>
-  <td width="600">
-    <div align="center"><a href="https://pateway.ai/?ch=v0m00o"><img src="docs/images/patewayai-banner-cn-4k.png" alt="PatewayAI 赞助横幅" width="99.2%"></a></div>
+  <td width="100%">
+    <div align="center"><a href="https://pateway.ai/?ch=v0m00o"><img src="docs/images/patewayai-banner-cn-4k.png" alt="PatewayAI 赞助横幅" width="600"></a></div>
     <sub>
       <a href="https://pateway.ai/?ch=v0m00o">PatewayAI</a> 是一家面向资深 AI 开发者的 API 中继服务商，完整支持 Claude 与 GPT 系列以及国内主流模型。所有模型均来自官方高质量渠道，绝无稀释、绝无伪造，计费明细透明可查。经济模式低至 0.5 折，通过此链接注册即可获得试用额度，还可参与不定时营销活动领取免费额度。平台同时支持企业级并发、专属管理后台、正式合同与发票，并提供最高 150 美元的双向推荐奖励。
     </sub>
@@ -42,12 +42,12 @@ CodeBuddy 支持范围为 **Electron 智能体窗口**，不包含 VS Code 编�
 </tr>
 </table>
 
-<table align="center">
+<table align="center" width="100%">
 <tr>
-  <td width="600">
-    <div align="center"><a href="https://gola.apimart.ai/k-FyFQn7"><img src="docs/images/apimart.png" alt="APIMart 赞助横幅" width="99.2%"></a></div>
+  <td width="100%">
+    <div align="center"><a href="https://gola.apimart.ai/k-FyFQn7"><img src="docs/images/apimart.png" alt="APIMart 赞助横幅" width="600"></a></div>
     <sub>
-      感谢 APIMart 赞助了本项目！APIMart 是专注 AI 图片/视频生成的低价 API 平台，GPT-Image-2 低至 $0.0085/张，1 美元可出图 115+ 张。Nano Banana 2 低至 $0.012/张，1 美元可出图 80+ 张，出图快且长期稳定。图片、视频一套异步 API 通吃，提交任务拿 ID、回调取结果，跑批万张不超时、换模型不改代码。按量付费、无月费，通过<a href="https://gola.apimart.ai/k-FyFQn7">此注册链接</a>注册即可开用。
+      感谢 APIMart 赞助了本项目！APIMart 是专注 AI 图片/视频生成的低价 API 平台，GPT-Image-2 低至 $0.0085/张，1 美元可出图 115+ 张。Nano Banana 2 低至 $0.012/张，1 美元可出图 80+ 张，出图快且长期稳定。图片、视频一套异步 API 通吃，提交任务拿 ID、回调取结果，跑批万张不超时、换模型不改代码。按量付费、无月费，通过 <a href="https://gola.apimart.ai/k-FyFQn7">此注册链接</a> 注册即可开用。
     </sub>
   </td>
 </tr>
@@ -58,17 +58,26 @@ CodeBuddy 支持范围为 **Electron 智能体窗口**，不包含 VS Code 编�
 <td width="180" align="center" valign="middle">
   <a href="https://gola.apimart.ai/k-FyFQn7"><img src="docs/images/apimart.png" alt="APIMart" width="150"></a>
 </td>
-<td valign="middle">感谢 APIMart 赞助了本项目！APIMart 是专注 AI 图片/视频生成的低价 API 平台，GPT-Image-2 低至 $0.0085/张，1 美元可出图 115+ 张。Nano Banana 2 低至 $0.012/张，1 美元可出图 80+ 张，出图快且长期稳定。图片、视频一套异步 API 通吃，提交任务拿 ID、回调取结果，跑批万张不超时、换模型不改代码。按量付费、无月费，通过<a href="https://gola.apimart.ai/k-FyFQn7">此注册链接</a>注册即可开用。</td>
+<td valign="middle">
+  <sub>
+    感谢 APIMart 赞助了本项目！APIMart 是专注 AI 图片/视频生成的低价 API 平台，GPT-Image-2 低至 $0.0085/张，1 美元可出图 115+ 张。Nano Banana 2 低至 $0.012/张，1 美元可出图 80+ 张，出图快且长期稳定。图片、视频一套异步 API 通吃，提交任务拿 ID、回调取结果，跑批万张不超时、换模型不改代码。按量付费、无月费，通过 <a href="https://gola.apimart.ai/k-FyFQn7">此注册链接</a> 注册即可开用。
+  </sub>
+</td>
 </tr>
 <tr>
   <td width="180" align="center" valign="middle">
     <a href="https://apixo.ai/zh/mcp?utm_source=github&amp;utm_medium=sponsorship&amp;utm_campaign=workdaddy&amp;utm_content=logo"><img src="docs/images/apixo-workdaddy-zh.png" alt="APIXO AI · 在 WorkBuddy 中生成图片与视频" width="150"></a>
   </td>
   <td valign="middle">
-    <p><strong><a href="https://apixo.ai/zh?utm_source=github&amp;utm_medium=sponsorship&amp;utm_campaign=workdaddy&amp;utm_content=brand_mention">APIXO AI</a>：一站式 AI 视频制作与多模态创作平台</strong></p>
-    <p>准备发布新功能时，可以把原本用来写更新说明的 WorkBuddy 对话接着用来做配图。通过 MCP 接入 APIXO AI，描述你想要的画面，就能为 README 生成封面；也可以选一张已有的图，让画面动起来，做成发布帖里的短片。</p>
-    <p>比如要演示深色主题，可以先问：“我想做一段桌面场景短片，镜头慢慢推向桌上的显示器。适合用哪个模型，预计要花多少钱？”确定画面和预算后，再让 WorkBuddy 开始生成。</p>
-    <p><a href="https://apixo.ai/zh/mcp?utm_source=github&amp;utm_medium=sponsorship&amp;utm_campaign=workdaddy&amp;utm_content=mcp_page">查看 WorkBuddy 的 MCP 配置步骤 →</a></p>
+    <sub>
+      <strong><a href="https://apixo.ai/zh?utm_source=github&amp;utm_medium=sponsorship&amp;utm_campaign=workdaddy&amp;utm_content=brand_mention">APIXO AI</a>：一站式 AI 视频制作与多模态创作平台</strong>
+      <br>
+      准备发布新功能时，可以把原本用来写更新说明的 WorkBuddy 对话接着用来做配图。通过 MCP 接入 APIXO AI，描述你想要的画面，就能为 README 生成封面；也可以选一张已有的图，让画面动起来，做成发布帖里的短片。
+      <br>
+      比如要演示深色主题，可以先问：“我想做一段桌面场景短片，镜头慢慢推向桌上的显示器。适合用哪个模型，预计要花多少钱？”确定画面和预算后，再让 WorkBuddy 开始生成。
+      <br>
+      <a href="https://apixo.ai/zh/mcp?utm_source=github&amp;utm_medium=sponsorship&amp;utm_campaign=workdaddy&amp;utm_content=mcp_page">查看 WorkBuddy 的 MCP 配置步骤 →</a>
+    </sub>
   </td>
 </tr>
 <tr>
@@ -76,17 +85,26 @@ CodeBuddy 支持范围为 **Electron 智能体窗口**，不包含 VS Code 编�
   <a href="https://dzhsmartai.com/register?promo=WORKDADDY"><img src="docs/images/ccccccapi.png" alt="ccccccAPI 赞助图" width="150"></a>
 </td>
 <td valign="middle">
-  <p><strong>ccccccAPI 量贩式中转站 —— 实惠 Token，一站式接入</strong></p>
-  <p>ccccccAPI 是一家专注服务开发者与企业的 AI API 中转站，主打「量贩式」定价：DeepSeek、智谱、ChatGPT、Claude、Kimi、Grok、Gemini 等主流模型基本全覆盖，一个 API Key、一套兼容 OpenAI 的接口，改一行 <code>base_url</code> 就能自由切换，不用再分别注册、分别充值。</p>
-  <p>我们的目标很朴素：让更多人用上实惠的 Token。用 ccccccAPI，不烧钱、不烧心。</p>
-  <p>🎁 <a href="https://dzhsmartai.com/register?promo=WORKDADDY">通过此链接注册，即得 1 美元使用额度</a></p>
+  <sub>
+    <strong>ccccccAPI 量贩式中转站 —— 实惠 Token，一站式接入</strong>
+    <br>
+    ccccccAPI 是一家专注服务开发者与企业的 AI API 中转站，主打「量贩式」定价：DeepSeek、智谱、ChatGPT、Claude、Kimi、Grok、Gemini 等主流模型基本全覆盖，一个 API Key、一套兼容 OpenAI 的接口，改一行 <code>base_url</code> 就能自由切换，不用再分别注册、分别充值。
+    <br>
+    我们的目标很朴素：让更多人用上实惠的 Token。用 ccccccAPI，不烧钱、不烧心。
+    <br>
+    🎁 <a href="https://dzhsmartai.com/register?promo=WORKDADDY">通过此链接注册，即得 1 美元使用额度</a>
+  </sub>
 </td>
 </tr>
 <tr>
 <td width="180" align="center" valign="middle">
   <a href="https://nagora.ai/"><img src="docs/images/nagora.png" alt="Nagora" width="150"></a>
 </td>
-<td valign="middle"><a href="https://nagora.ai/">Nagora</a> 是专为开发者和团队打造的多模型 AI API 网关。通过一个账户和一枚 API Key，即可统一调用 26+ 款主流文本与图像模型，兼容 OpenAI、Anthropic 与 Gemini 协议，并可无缝接入 Claude Code、Codex、Gemini CLI 等开发工具。平台提供智能路由、自动故障转移、透明计费与统一账单，同时支持预算、限速、并发控制，让个人开发、团队协作和生产环境中的 AI 调用更稳定、更可控。无需改造现有应用，只需替换 Base URL 与 API Key，最快 1 分钟即可完成接入。</td>
+<td valign="middle">
+  <sub>
+    <a href="https://nagora.ai/">Nagora</a> 是专为开发者和团队打造的多模型 AI API 网关。通过一个账户和一枚 API Key，即可统一调用 26+ 款主流文本与图像模型，兼容 OpenAI、Anthropic 与 Gemini 协议，并可无缝接入 Claude Code、Codex、Gemini CLI 等开发工具。平台提供智能路由、自动故障转移、透明计费与统一账单，同时支持预算、限速、并发控制，让个人开发、团队协作和生产环境中的 AI 调用更稳定、更可控。无需改造现有应用，只需替换 Base URL 与 API Key，最快 1 分钟即可完成接入。
+  </sub>
+</td>
 </tr>
 </table>
 
