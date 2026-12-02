@@ -21,6 +21,27 @@ CodeBuddy support targets its **Electron agent window**, not the VS Code editor 
 <table>
 <tr>
 <td width="180" align="center" valign="middle">
+  <a href="https://apixo.ai/zh/mcp?utm_source=github&amp;utm_medium=sponsorship&amp;utm_campaign=workdaddy&amp;utm_content=logo"><img src="docs/images/apixo-card-mcp-zh.png" alt="APIXO AI native MCP integration" width="150"></a>
+</td>
+<td valign="middle">
+  <p><strong><a href="https://apixo.ai/zh?utm_source=github&amp;utm_medium=sponsorship&amp;utm_campaign=workdaddy&amp;utm_content=brand_mention">APIXO AI</a> — All-in-one platform for AI video and multimodal content creation</strong></p>
+  <p>With MCP, WorkBuddy can generate images and create videos, turning your ideas into assets you can use.</p>
+  <p><a href="https://apixo.ai/zh/mcp?utm_source=github&amp;utm_medium=sponsorship&amp;utm_campaign=workdaddy&amp;utm_content=mcp_page">See how to connect via MCP →</a></p>
+</td>
+</tr>
+<tr>
+<td width="180" align="center" valign="middle">
+  <a href="https://dzhsmartai.com/register?promo=WORKDADDY"><img src="docs/images/ccccccapi.png" alt="ccccccAPI sponsor graphic" width="150"></a>
+</td>
+<td valign="middle">
+  <p><strong>ccccccAPI — Affordable tokens and one API for leading models</strong></p>
+  <p>ccccccAPI is an AI API gateway for developers and businesses with bulk pricing and access to leading models including DeepSeek, Zhipu AI, ChatGPT, Claude, Kimi, Grok, and Gemini. Update a single <code>base_url</code> line to switch between models through one OpenAI-compatible API. One account, API key, and balance cover the supported models.</p>
+  <p>Our goal is to make affordable tokens accessible to more people.</p>
+  <p>🎁 <a href="https://dzhsmartai.com/register?promo=WORKDADDY">Get US$1 in credit when you sign up through this link</a></p>
+</td>
+</tr>
+<tr>
+<td width="180" align="center" valign="middle">
   <a href="https://nagora.ai/"><img src="docs/images/nagora.png" alt="Nagora" width="150"></a>
 </td>
 <td valign="middle"><a href="https://nagora.ai/">Nagora</a> is a multi-model AI API gateway built for developers and teams. With a single account and API key, you can access more than 26 leading text and image models through one unified interface. It is compatible with OpenAI, Anthropic, and Gemini protocols and integrates seamlessly with development tools such as Claude Code, Codex, and Gemini CLI. The platform provides intelligent routing, automatic failover, transparent pricing, and consolidated billing, along with budget management, rate limiting, and concurrency controls. This makes AI usage more reliable and manageable across individual development, team collaboration, and production environments. No changes to your existing application are required. Simply replace the Base URL and API key to complete the integration in as little as one minute.</td>

@@ -27,6 +27,27 @@ RunAPI 是高效稳定的 API OpenRouter 平替平台，一个 API Key 即可访
 <table>
 <tr>
 <td width="180" align="center" valign="middle">
+  <a href="https://apixo.ai/zh/mcp?utm_source=github&amp;utm_medium=sponsorship&amp;utm_campaign=workdaddy&amp;utm_content=logo"><img src="docs/images/apixo-card-mcp-zh.png" alt="APIXO AI：MCP 协议原生接入" width="150"></a>
+</td>
+<td valign="middle">
+  <p><strong><a href="https://apixo.ai/zh?utm_source=github&amp;utm_medium=sponsorship&amp;utm_campaign=workdaddy&amp;utm_content=brand_mention">APIXO AI</a>：一站式 AI 视频制作与多模态创作平台</strong></p>
+  <p>通过 MCP，让 WorkBuddy 帮你生成图片、制作视频，把创意变成可用素材。</p>
+  <p><a href="https://apixo.ai/zh/mcp?utm_source=github&amp;utm_medium=sponsorship&amp;utm_campaign=workdaddy&amp;utm_content=mcp_page">查看 MCP 接入方式 →</a></p>
+</td>
+</tr>
+<tr>
+<td width="180" align="center" valign="middle">
+  <a href="https://dzhsmartai.com/register?promo=WORKDADDY"><img src="docs/images/ccccccapi.png" alt="ccccccAPI 赞助图" width="150"></a>
+</td>
+<td valign="middle">
+  <p><strong>ccccccAPI 量贩式中转站 —— 实惠 Token，一站式接入</strong></p>
+  <p>ccccccAPI 是一家专注服务开发者与企业的 AI API 中转站，主打「量贩式」定价：DeepSeek、智谱、ChatGPT、Claude、Kimi、Grok、Gemini 等主流模型基本全覆盖，一个 API Key、一套兼容 OpenAI 的接口，改一行 <code>base_url</code> 就能自由切换，不用再分别注册、分别充值。</p>
+  <p>我们的目标很朴素：让更多人用上实惠的 Token。用 ccccccAPI，不烧钱、不烧心。</p>
+  <p>🎁 <a href="https://dzhsmartai.com/register?promo=WORKDADDY">通过此链接注册，即得 1 美元使用额度</a></p>
+</td>
+</tr>
+<tr>
+<td width="180" align="center" valign="middle">
   <a href="https://nagora.ai/"><img src="docs/images/nagora.png" alt="Nagora" width="150"></a>
 </td>
 <td valign="middle"><a href="https://nagora.ai/">Nagora</a> 是专为开发者和团队打造的多模型 AI API 网关。通过一个账户和一枚 API Key，即可统一调用 26+ 款主流文本与图像模型，兼容 OpenAI、Anthropic 与 Gemini 协议，并可无缝接入 Claude Code、Codex、Gemini CLI 等开发工具。平台提供智能路由、自动故障转移、透明计费与统一账单，同时支持预算、限速、并发控制，让个人开发、团队协作和生产环境中的 AI 调用更稳定、更可控。无需改造现有应用，只需替换 Base URL 与 API Key，最快 1 分钟即可完成接入。</td>

@@ -21,6 +21,27 @@ CodeBuddy への対応は、VS Code のエディターのモードではなく�
 <table>
 <tr>
 <td width="180" align="center" valign="middle">
+  <a href="https://apixo.ai/zh/mcp?utm_source=github&amp;utm_medium=sponsorship&amp;utm_campaign=workdaddy&amp;utm_content=logo"><img src="docs/images/apixo-card-mcp-zh.png" alt="APIXO AI のネイティブ MCP 接続" width="150"></a>
+</td>
+<td valign="middle">
+  <p><strong><a href="https://apixo.ai/zh?utm_source=github&amp;utm_medium=sponsorship&amp;utm_campaign=workdaddy&amp;utm_content=brand_mention">APIXO AI</a>｜AI 動画制作とマルチモーダルコンテンツ制作のためのオールインワンプラットフォーム</strong></p>
+  <p>MCP を使って WorkBuddy で画像や動画を生成し、アイデアをそのまま使える素材にできます。</p>
+  <p><a href="https://apixo.ai/zh/mcp?utm_source=github&amp;utm_medium=sponsorship&amp;utm_campaign=workdaddy&amp;utm_content=mcp_page">MCP の接続方法を見る →</a></p>
+</td>
+</tr>
+<tr>
+<td width="180" align="center" valign="middle">
+  <a href="https://dzhsmartai.com/register?promo=WORKDADDY"><img src="docs/images/ccccccapi.png" alt="ccccccAPI のスポンサー画像" width="150"></a>
+</td>
+<td valign="middle">
+  <p><strong>ccccccAPI｜お手頃なトークン料金で主要な AI モデルに一括アクセス</strong></p>
+  <p>ccccccAPI は、開発者や企業向けに割安な料金を提供する AI API ゲートウェイです。DeepSeek、智譜 AI、ChatGPT、Claude、Kimi、Grok、Gemini などの主要モデルに対応しています。<code>base_url</code> を 1 行変更するだけで、OpenAI 互換の API を通じてモデルを切り替えられます。対応モデルは 1 つのアカウント、API キー、残高で利用できます。</p>
+  <p>より多くの人がお手頃な価格でトークンを使えるようにすることが、私たちの目標です。</p>
+  <p>🎁 <a href="https://dzhsmartai.com/register?promo=WORKDADDY">このリンクから登録すると、1 米ドル分のクレジットがもらえます</a></p>
+</td>
+</tr>
+<tr>
+<td width="180" align="center" valign="middle">
   <a href="https://nagora.ai/"><img src="docs/images/nagora.png" alt="Nagora" width="150"></a>
 </td>
 <td valign="middle"><a href="https://nagora.ai/">Nagora</a>は、開発者やチーム向けに設計されたマルチモデルAI APIゲートウェイです。1つのアカウントと1つのAPIキーだけで、26種類以上の主要なテキストモデルおよび画像モデルを一元的に利用できます。OpenAI、Anthropic、Geminiの各プロトコルに対応し、Claude Code、Codex、Gemini CLIなどの開発ツールにもシームレスに接続できます。 プラットフォームには、インテリジェントルーティング、自動フェイルオーバー、透明性の高い料金体系、請求の一元管理に加え、予算管理、レート制限、同時実行数の制御機能が備わっています。これにより、個人開発、チームでの共同作業、本番環境におけるAI APIの利用を、より安定的かつ柔軟に管理できます。 既存のアプリケーションを改修する必要はありません。Base URLとAPIキーを置き換えるだけで、最短1分で導入を完了できます。</td>
